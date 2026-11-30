@@ -23,7 +23,7 @@
 - 规划修改时，需要同时适配`LINE`行级多租户与`DATASOURCE`数据源级多租户，以及`TENANT_FIRST`租户优先模式与`USER_FIRST`用户优先模式
 
 # 框架层
-- Excel 能力在 `helium-starter-excel`，包根 `cc.uncarbon.framework.helium.excel`（2026-11-18 由 `...fesod` 包改名迁移）；ExcelRow 注解驱动导入导出的用法见 `.claude/2026-11-15 用户导入+审计日志导出/实现方案v2-2026-11-18.MD`
+- Excel 能力在 `helium-starter-excel`，包根 `cc.uncarbon.framework.helium.excel`
 
 # 经验沉淀
 - 凡花费多轮摸索才定位到的文件路径、规约、陷阱，将结论以一行条目增补进本文对应小节；无对应小节则新建 `##` 小节，不另开新文件
