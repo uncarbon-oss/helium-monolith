@@ -13,6 +13,7 @@
 ## 数据访问
 - 数据库写操作（`delete`/`update`）禁止在 service 层直接向 Mapper 传 `Wrapper` 裸调用，必须封装为对应 Mapper 中的具名 `default` 方法；裸读（`select*`/`exists`）不受此限
 - 建表/加列中的时刻字段：MySQL `TIMESTAMP` 有 2038-01-19 上限，存未来时刻（如过期、预约）的列用 `DATETIME`（不携带时区，应用层手动完成时区转换）；PostgreSQL 对应 `timestamptz`，无 2038 问题
+- 由于`com.baomidou.mybatisplus.core.mapper.BaseMapper.update(T, com.baomidou.mybatisplus.core.conditions.Wrapper)`方法，在第一个参数`T`为`null`时，不能进行自动填充，编码时务必注意至少传入一个空实体对象(`new T()`)
 
 ## 错误码
 - 格式 `[A|B|Z][BB][CCC]`：A=用户输入类，B=系统/业务故障类，Z=框架层
