@@ -42,6 +42,12 @@
             <version>${tenant.version}</version>
         </dependency>
 
+        <dependency>
+            <groupId>cc.uncarbon.module</groupId>
+            <artifactId>coupon-service</artifactId>
+            <version>${coupon.version}</version>
+        </dependency>
+
 
         <!-- 引用其他契约 -->
         <dependency>

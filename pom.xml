@@ -31,6 +31,7 @@
         <sys.version>${revision}</sys.version>
         <file.version>${revision}</file.version>
         <tenant.version>${revision}</tenant.version>
+        <coupon.version>${revision}</coupon.version>
 
 
         <!-- 固定其他第三方依赖版本 -->
@@ -77,6 +78,7 @@
         <module>modules/tenant-service</module>
         <module>modules/file-contract</module>
         <module>modules/file-service</module>
+        <module>modules/coupon-service</module>
     </modules>
 
     <dependencyManagement>
