@@ -20,6 +20,7 @@ class ErrorCodeBizGroupTest {
         Assertions.assertEquals("02", ErrorCodeBizGroup.FILE);
         Assertions.assertEquals("03", ErrorCodeBizGroup.TENANT);
         Assertions.assertEquals("04", ErrorCodeBizGroup.ADMIN_API);
+        Assertions.assertEquals("20", ErrorCodeBizGroup.COUPON);
     }
 
     /**
@@ -32,7 +33,8 @@ class ErrorCodeBizGroupTest {
                 ErrorCodeBizGroup.SYS,
                 ErrorCodeBizGroup.FILE,
                 ErrorCodeBizGroup.TENANT,
-                ErrorCodeBizGroup.ADMIN_API
+                ErrorCodeBizGroup.ADMIN_API,
+                ErrorCodeBizGroup.COUPON
         };
 
         for (String group : groups) {
@@ -46,12 +48,13 @@ class ErrorCodeBizGroupTest {
      */
     @Test
     void groupValuesAreUnique() {
-        Assertions.assertEquals(5, Stream.of(
+        Assertions.assertEquals(6, Stream.of(
                         ErrorCodeBizGroup.UNCLASSIFIED,
                         ErrorCodeBizGroup.SYS,
                         ErrorCodeBizGroup.FILE,
                         ErrorCodeBizGroup.TENANT,
-                        ErrorCodeBizGroup.ADMIN_API)
+                        ErrorCodeBizGroup.ADMIN_API,
+                        ErrorCodeBizGroup.COUPON)
                 .distinct().count());
     }
 }

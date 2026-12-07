@@ -3,6 +3,7 @@ package cc.uncarbon.module.coupon.model.query;
 
 import cc.uncarbon.framework.helium.base.page.PageParam;
 import cc.uncarbon.framework.helium.base.page.PageQuery;
+import cc.uncarbon.module.coupon.enums.PricingNodeEnum;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -37,7 +38,7 @@ public class AdminUsageItemListQuery implements Serializable, PageQuery {
     private Long instanceId;
 
     @Schema(description = "计价节点")
-    private Integer pricingNode;
+    private PricingNodeEnum pricingNode;
 
     @Schema(description = "该券在本单的优惠额（分）")
     private Long discountAmount;

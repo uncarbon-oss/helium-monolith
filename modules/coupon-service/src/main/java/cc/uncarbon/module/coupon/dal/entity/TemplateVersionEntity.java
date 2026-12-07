@@ -2,8 +2,9 @@ package cc.uncarbon.module.coupon.dal.entity;
 
 
 import cc.uncarbon.framework.helium.db.entity.AbstractTenantGenericEntity;
-import cc.uncarbon.framework.helium.db.enums.EnabledStatusEnum;
 import cc.uncarbon.framework.helium.db.enums.YesOrNoEnum;
+import cc.uncarbon.module.coupon.dal.jsonb.JsonbTypeHandler;
+import cc.uncarbon.module.coupon.enums.*;
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
@@ -16,11 +17,12 @@ import lombok.NoArgsConstructor;
 import lombok.experimental.Accessors;
 
 import java.io.Serial;
+import java.time.Instant;
 
 /**
  * 优惠券母版版本（发布后只读）
  */
-@TableName(value = "coupon_template_version")
+@TableName(value = "coupon_template_version", autoResultMap = true)
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
@@ -46,15 +48,11 @@ public class TemplateVersionEntity extends AbstractTenantGenericEntity {
 
     @Schema(description = "版本状态 TemplateVersionStatusEnum")
     @TableField(value = "status")
-    private EnabledStatusEnum status;
+    private TemplateVersionStatusEnum status;
 
     @Schema(description = "优惠类型 CouponTypeEnum")
     @TableField(value = "coupon_type")
-    private Integer couponType;
-
-    @Schema(description = "优惠类型 CouponTypeEnum")
-    @TableField(value = "coupon_type")
-    private Integer couponType;
+    private CouponTypeEnum couponType;
 
     @Schema(description = "使用门槛（分）")
     @TableField(value = "threshold_amount")
@@ -86,15 +84,15 @@ public class TemplateVersionEntity extends AbstractTenantGenericEntity {
 
     @Schema(description = "有效期模式 ValidityModeEnum")
     @TableField(value = "validity_mode")
-    private Integer validityMode;
+    private ValidityModeEnum validityMode;
 
     @Schema(description = "固定日期开始时刻")
     @TableField(value = "valid_start_at")
-    private Timestamptz validStartAt;
+    private Instant validStartAt;
 
     @Schema(description = "固定日期结束时刻；两者取早模式下为封顶时刻")
     @TableField(value = "valid_end_at")
-    private Timestamptz validEndAt;
+    private Instant validEndAt;
 
     @Schema(description = "领取后N的N")
     @TableField(value = "relative_value")
@@ -102,11 +100,11 @@ public class TemplateVersionEntity extends AbstractTenantGenericEntity {
 
     @Schema(description = "领取后N的单位 ValidityUnitEnum")
     @TableField(value = "relative_unit")
-    private Integer relativeUnit;
+    private ValidityUnitEnum relativeUnit;
 
     @Schema(description = "日语义 DayBoundaryEnum")
     @TableField(value = "day_boundary")
-    private Integer dayBoundary;
+    private DayBoundaryEnum dayBoundary;
 
     @Schema(description = "领取后延迟生效秒数")
     @TableField(value = "effective_delay_seconds")
@@ -114,7 +112,7 @@ public class TemplateVersionEntity extends AbstractTenantGenericEntity {
 
     @Schema(description = "计价节点 PricingNodeEnum")
     @TableField(value = "pricing_node")
-    private Integer pricingNode;
+    private PricingNodeEnum pricingNode;
 
     @Schema(description = "叠加分组ID")
     @TableField(value = "stack_group_id")
@@ -130,7 +128,7 @@ public class TemplateVersionEntity extends AbstractTenantGenericEntity {
 
     @Schema(description = "出资方 CostBearerEnum")
     @TableField(value = "cost_bearer")
-    private Integer costBearer;
+    private CostBearerEnum costBearer;
 
     @Schema(description = "平台出资比例千分比")
     @TableField(value = "platform_share_permille")
@@ -138,11 +136,11 @@ public class TemplateVersionEntity extends AbstractTenantGenericEntity {
 
     @Schema(description = "部分退款策略覆盖：NULL=跟随业务线 1=不补偿 2=发补偿券")
     @TableField(value = "partial_refund_policy")
-    private Integer partialRefundPolicy;
+    private PartialRefundPolicyEnum partialRefundPolicy;
 
     @Schema(description = "可用时段快照（按北京时间），NULL表示全天可用")
-    @TableField(value = "usable_windows")
-    private Jsonb usableWindows;
+    @TableField(value = "usable_windows", typeHandler = JsonbTypeHandler.class)
+    private String usableWindows;
 
     @Schema(description = "变更说明")
     @TableField(value = "change_note")
@@ -154,7 +152,7 @@ public class TemplateVersionEntity extends AbstractTenantGenericEntity {
 
     @Schema(description = "提交审核时刻")
     @TableField(value = "submitted_at")
-    private Timestamptz submittedAt;
+    private Instant submittedAt;
 
     @Schema(description = "审核人")
     @TableField(value = "reviewed_by")
@@ -162,14 +160,14 @@ public class TemplateVersionEntity extends AbstractTenantGenericEntity {
 
     @Schema(description = "审核时刻")
     @TableField(value = "reviewed_at")
-    private Timestamptz reviewedAt;
+    private Instant reviewedAt;
 
     @Schema(description = "发布时刻")
     @TableField(value = "published_at")
-    private Timestamptz publishedAt;
+    private Instant publishedAt;
 
     @Schema(description = "经济字段与范围规则的哈希值，发布时写入")
     @TableField(value = "content_hash")
-    private Bpchar contentHash;
+    private String contentHash;
 
 }

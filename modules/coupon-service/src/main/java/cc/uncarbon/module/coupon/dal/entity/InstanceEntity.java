@@ -2,8 +2,9 @@ package cc.uncarbon.module.coupon.dal.entity;
 
 
 import cc.uncarbon.framework.helium.db.entity.AbstractTenantGenericEntity;
-import cc.uncarbon.framework.helium.db.enums.EnabledStatusEnum;
 import cc.uncarbon.framework.helium.db.enums.YesOrNoEnum;
+import cc.uncarbon.module.coupon.dal.jsonb.JsonbTypeHandler;
+import cc.uncarbon.module.coupon.enums.*;
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
@@ -16,11 +17,12 @@ import lombok.NoArgsConstructor;
 import lombok.experimental.Accessors;
 
 import java.io.Serial;
+import java.time.Instant;
 
 /**
  * 券实例
  */
-@TableName(value = "coupon_instance")
+@TableName(value = "coupon_instance", autoResultMap = true)
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
@@ -33,7 +35,7 @@ public class InstanceEntity extends AbstractTenantGenericEntity {
 
 
     @Schema(description = "主键ID")
-    @TableId(type = IdType.AUTO)
+    @TableId(type = IdType.ASSIGN_ID)
     private Long id;
 
     @Schema(description = "所属业务线ID")
@@ -66,7 +68,7 @@ public class InstanceEntity extends AbstractTenantGenericEntity {
 
     @Schema(description = "发放渠道 IssueChannelEnum")
     @TableField(value = "issue_channel")
-    private Integer issueChannel;
+    private IssueChannelEnum issueChannel;
 
     @Schema(description = "发放请求号")
     @TableField(value = "issue_request_no")
@@ -78,19 +80,19 @@ public class InstanceEntity extends AbstractTenantGenericEntity {
 
     @Schema(description = "券状态 CouponInstanceStatusEnum")
     @TableField(value = "status")
-    private EnabledStatusEnum status;
+    private CouponInstanceStatusEnum status;
 
     @Schema(description = "作废原因 InvalidReasonEnum")
     @TableField(value = "invalid_reason")
-    private Integer invalidReason;
+    private InvalidReasonEnum invalidReason;
 
     @Schema(description = "优惠类型快照")
     @TableField(value = "coupon_type")
-    private Integer couponType;
+    private CouponTypeEnum couponType;
 
     @Schema(description = "计价节点快照")
     @TableField(value = "pricing_node")
-    private Integer pricingNode;
+    private PricingNodeEnum pricingNode;
 
     @Schema(description = "叠加分组ID快照")
     @TableField(value = "stack_group_id")
@@ -106,15 +108,15 @@ public class InstanceEntity extends AbstractTenantGenericEntity {
 
     @Schema(description = "生效时刻")
     @TableField(value = "effective_at")
-    private Timestamptz effectiveAt;
+    private Instant effectiveAt;
 
     @Schema(description = "到期时刻（已按封顶时刻截断）")
     @TableField(value = "expire_at")
-    private Timestamptz expireAt;
+    private Instant expireAt;
 
     @Schema(description = "完整规则快照（含范围规则），只读")
-    @TableField(value = "rule_snapshot")
-    private Jsonb ruleSnapshot;
+    @TableField(value = "rule_snapshot", typeHandler = JsonbTypeHandler.class)
+    private String ruleSnapshot;
 
     @Schema(description = "补偿券对应的原券ID")
     @TableField(value = "source_instance_id")
@@ -134,11 +136,11 @@ public class InstanceEntity extends AbstractTenantGenericEntity {
 
     @Schema(description = "锁定时刻")
     @TableField(value = "locked_at")
-    private Timestamptz lockedAt;
+    private Instant lockedAt;
 
     @Schema(description = "使用时刻")
     @TableField(value = "used_at")
-    private Timestamptz usedAt;
+    private Instant usedAt;
 
     @Schema(description = "过期或作废后，预算是否已释放")
     @TableField(value = "budget_released_flag")

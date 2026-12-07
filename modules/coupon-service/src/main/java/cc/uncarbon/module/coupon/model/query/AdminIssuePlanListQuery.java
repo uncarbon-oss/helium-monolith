@@ -3,7 +3,9 @@ package cc.uncarbon.module.coupon.model.query;
 
 import cc.uncarbon.framework.helium.base.page.PageParam;
 import cc.uncarbon.framework.helium.base.page.PageQuery;
-import cc.uncarbon.framework.helium.db.enums.EnabledStatusEnum;
+import cc.uncarbon.module.coupon.enums.IssueChannelEnum;
+import cc.uncarbon.module.coupon.enums.IssuePlanStatusEnum;
+import cc.uncarbon.module.coupon.enums.ReceivePeriodEnum;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -47,16 +49,16 @@ public class AdminIssuePlanListQuery implements Serializable, PageQuery {
     private Long templateVersionId;
 
     @Schema(description = "发放渠道 IssueChannelEnum")
-    private Integer issueChannel;
+    private IssueChannelEnum issueChannel;
 
     @Schema(description = "计划状态 IssuePlanStatusEnum")
-    private EnabledStatusEnum status;
+    private IssuePlanStatusEnum status;
 
     @Schema(description = "发放开始时刻（含）")
-    private Timestamptz startAt;
+    private Instant startAt;
 
     @Schema(description = "发放结束时刻（不含）")
-    private Timestamptz endAt;
+    private Instant planEndAt;
 
     @Schema(description = "计划总量")
     private Long totalQuantity;
@@ -68,7 +70,7 @@ public class AdminIssuePlanListQuery implements Serializable, PageQuery {
     private Integer perUserTotalLimit;
 
     @Schema(description = "周期限领周期 ReceivePeriodEnum")
-    private Integer receivePeriod;
+    private ReceivePeriodEnum receivePeriod;
 
     @Schema(description = "每人每周期限领，0=不限")
     private Integer perUserPeriodLimit;
@@ -83,13 +85,13 @@ public class AdminIssuePlanListQuery implements Serializable, PageQuery {
     private Long submittedBy;
 
     @Schema(description = "提交审核时刻")
-    private Timestamptz submittedAt;
+    private Instant submittedAt;
 
     @Schema(description = "审核人")
     private Long reviewedBy;
 
     @Schema(description = "审核时刻")
-    private Timestamptz reviewedAt;
+    private Instant reviewedAt;
 
     @Schema(description = "乐观锁版本号")
     private Integer revision;

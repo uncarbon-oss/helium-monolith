@@ -1,7 +1,6 @@
 package cc.uncarbon.module.coupon.model.request;
 
 
-import cc.uncarbon.framework.helium.db.enums.EnabledStatusEnum;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -36,11 +35,11 @@ public class AdminStateLogUpsertRequest implements Serializable {
 
     @Schema(description = "原状态值", requiredMode = Schema.RequiredMode.REQUIRED)
     @NotNull(message = "原状态值必填")
-    private EnabledStatusEnum fromStatus;
+    private Integer fromStatus;
 
     @Schema(description = "新状态值", requiredMode = Schema.RequiredMode.REQUIRED)
     @NotNull(message = "新状态值必填")
-    private EnabledStatusEnum toStatus;
+    private Integer toStatus;
 
     @Schema(description = "触发事件，如 CONFIRM、APPROVE", requiredMode = Schema.RequiredMode.REQUIRED)
     @Size(max = 32, message = "触发事件，如 CONFIRM、APPROVE最长{max}位")

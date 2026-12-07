@@ -1,6 +1,7 @@
 package cc.uncarbon.module.coupon.model.valueobj;
 
 
+import cc.uncarbon.module.coupon.enums.RefundHandlingEnum;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -41,12 +42,12 @@ public class UsageRefundLogDTO implements Serializable {
     private Long refundAmount;
 
     @Schema(description = "处理方式 RefundHandlingEnum")
-    private Integer handling;
+    private RefundHandlingEnum handling;
 
     @Schema(description = "补偿券ID")
     private Long compensationInstanceId;
 
     @Schema(description = "按行明细快照")
-    private Jsonb detail;
+    private String detail;
 
 }

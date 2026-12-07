@@ -15,6 +15,7 @@ import lombok.NoArgsConstructor;
 import lombok.experimental.Accessors;
 
 import java.io.Serial;
+import java.time.Instant;
 
 /**
  * 开放API凭证
@@ -53,6 +54,6 @@ public class AppCredentialEntity extends AbstractTenantGenericEntity {
 
     @Schema(description = "过期时刻，NULL表示长期有效")
     @TableField(value = "expire_at")
-    private Timestamptz expireAt;
+    private Instant expireAt;
 
 }

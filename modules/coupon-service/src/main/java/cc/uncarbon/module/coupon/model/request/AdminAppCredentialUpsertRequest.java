@@ -12,6 +12,7 @@ import lombok.NoArgsConstructor;
 import lombok.experimental.Accessors;
 
 import java.io.Serializable;
+import java.time.Instant;
 
 /**
  * 开放API凭证-后台管理-新增/修改
@@ -44,6 +45,6 @@ public class AdminAppCredentialUpsertRequest implements Serializable {
     private EnabledStatusEnum status;
 
     @Schema(description = "过期时刻，NULL表示长期有效")
-    private Timestamptz expireAt;
+    private Instant expireAt;
 
 }

@@ -1,7 +1,7 @@
 package cc.uncarbon.module.coupon.model.valueobj;
 
 
-import cc.uncarbon.framework.helium.db.enums.EnabledStatusEnum;
+import cc.uncarbon.module.coupon.enums.OutboxStatusEnum;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -39,16 +39,16 @@ public class EventOutboxDTO implements Serializable {
     private Long aggregateId;
 
     @Schema(description = "事件内容快照")
-    private Jsonb payload;
+    private String payload;
 
     @Schema(description = "投递状态 OutboxStatusEnum")
-    private EnabledStatusEnum status;
+    private OutboxStatusEnum status;
 
     @Schema(description = "已尝试次数")
     private Integer attemptCount;
 
     @Schema(description = "下次投递时刻")
-    private Timestamptz nextAttemptAt;
+    private Instant nextAttemptAt;
 
     @Schema(description = "最近一次失败原因")
     private String lastError;

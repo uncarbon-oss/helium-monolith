@@ -36,7 +36,7 @@ public class BizLineDTO implements Serializable {
     private String name;
 
     @Schema(description = "币种")
-    private Bpchar currency;
+    private String currency;
 
     @Schema(description = "锁券超时秒数")
     private Integer lockTimeoutSeconds;

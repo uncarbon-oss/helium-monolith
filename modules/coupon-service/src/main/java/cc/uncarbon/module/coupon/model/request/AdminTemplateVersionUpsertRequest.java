@@ -1,8 +1,8 @@
 package cc.uncarbon.module.coupon.model.request;
 
 
-import cc.uncarbon.framework.helium.db.enums.EnabledStatusEnum;
 import cc.uncarbon.framework.helium.db.enums.YesOrNoEnum;
+import cc.uncarbon.module.coupon.enums.*;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -13,6 +13,7 @@ import lombok.NoArgsConstructor;
 import lombok.experimental.Accessors;
 
 import java.io.Serializable;
+import java.time.Instant;
 
 /**
  * 优惠券母版版本（发布后只读）-后台管理-新增/修改
@@ -36,15 +37,11 @@ public class AdminTemplateVersionUpsertRequest implements Serializable {
 
     @Schema(description = "版本状态 TemplateVersionStatusEnum", requiredMode = Schema.RequiredMode.REQUIRED)
     @NotNull(message = "版本状态 TemplateVersionStatusEnum必填")
-    private EnabledStatusEnum status;
+    private TemplateVersionStatusEnum status;
 
     @Schema(description = "优惠类型 CouponTypeEnum", requiredMode = Schema.RequiredMode.REQUIRED)
     @NotNull(message = "优惠类型 CouponTypeEnum必填")
-    private Integer couponType;
-
-    @Schema(description = "优惠类型 CouponTypeEnum", requiredMode = Schema.RequiredMode.REQUIRED)
-    @NotNull(message = "优惠类型 CouponTypeEnum必填")
-    private Integer couponType;
+    private CouponTypeEnum couponType;
 
     @Schema(description = "使用门槛（分）", requiredMode = Schema.RequiredMode.REQUIRED)
     @NotNull(message = "使用门槛（分）必填")
@@ -73,22 +70,22 @@ public class AdminTemplateVersionUpsertRequest implements Serializable {
 
     @Schema(description = "有效期模式 ValidityModeEnum", requiredMode = Schema.RequiredMode.REQUIRED)
     @NotNull(message = "有效期模式 ValidityModeEnum必填")
-    private Integer validityMode;
+    private ValidityModeEnum validityMode;
 
     @Schema(description = "固定日期开始时刻")
-    private Timestamptz validStartAt;
+    private Instant validStartAt;
 
     @Schema(description = "固定日期结束时刻；两者取早模式下为封顶时刻")
-    private Timestamptz validEndAt;
+    private Instant validEndAt;
 
     @Schema(description = "领取后N的N")
     private Integer relativeValue;
 
     @Schema(description = "领取后N的单位 ValidityUnitEnum")
-    private Integer relativeUnit;
+    private ValidityUnitEnum relativeUnit;
 
     @Schema(description = "日语义 DayBoundaryEnum")
-    private Integer dayBoundary;
+    private DayBoundaryEnum dayBoundary;
 
     @Schema(description = "领取后延迟生效秒数", requiredMode = Schema.RequiredMode.REQUIRED)
     @NotNull(message = "领取后延迟生效秒数必填")
@@ -96,7 +93,7 @@ public class AdminTemplateVersionUpsertRequest implements Serializable {
 
     @Schema(description = "计价节点 PricingNodeEnum", requiredMode = Schema.RequiredMode.REQUIRED)
     @NotNull(message = "计价节点 PricingNodeEnum必填")
-    private Integer pricingNode;
+    private PricingNodeEnum pricingNode;
 
     @Schema(description = "叠加分组ID", requiredMode = Schema.RequiredMode.REQUIRED)
     @NotNull(message = "叠加分组ID必填")
@@ -112,17 +109,17 @@ public class AdminTemplateVersionUpsertRequest implements Serializable {
 
     @Schema(description = "出资方 CostBearerEnum", requiredMode = Schema.RequiredMode.REQUIRED)
     @NotNull(message = "出资方 CostBearerEnum必填")
-    private Integer costBearer;
+    private CostBearerEnum costBearer;
 
     @Schema(description = "平台出资比例千分比", requiredMode = Schema.RequiredMode.REQUIRED)
     @NotNull(message = "平台出资比例千分比必填")
     private Integer platformSharePermille;
 
     @Schema(description = "部分退款策略覆盖：NULL=跟随业务线 1=不补偿 2=发补偿券")
-    private Integer partialRefundPolicy;
+    private PartialRefundPolicyEnum partialRefundPolicy;
 
     @Schema(description = "可用时段快照（按北京时间），NULL表示全天可用")
-    private Jsonb usableWindows;
+    private String usableWindows;
 
     @Schema(description = "变更说明", requiredMode = Schema.RequiredMode.REQUIRED)
     @Size(max = 500, message = "变更说明最长{max}位")
@@ -133,18 +130,18 @@ public class AdminTemplateVersionUpsertRequest implements Serializable {
     private Long submittedBy;
 
     @Schema(description = "提交审核时刻")
-    private Timestamptz submittedAt;
+    private Instant submittedAt;
 
     @Schema(description = "审核人")
     private Long reviewedBy;
 
     @Schema(description = "审核时刻")
-    private Timestamptz reviewedAt;
+    private Instant reviewedAt;
 
     @Schema(description = "发布时刻")
-    private Timestamptz publishedAt;
+    private Instant publishedAt;
 
     @Schema(description = "经济字段与范围规则的哈希值，发布时写入")
-    private Bpchar contentHash;
+    private String contentHash;
 
 }

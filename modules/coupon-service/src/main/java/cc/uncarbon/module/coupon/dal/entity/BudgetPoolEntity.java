@@ -2,6 +2,7 @@ package cc.uncarbon.module.coupon.dal.entity;
 
 
 import cc.uncarbon.framework.helium.db.entity.AbstractTenantGenericEntity;
+import cc.uncarbon.module.coupon.enums.CostBearerEnum;
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
@@ -44,7 +45,7 @@ public class BudgetPoolEntity extends AbstractTenantGenericEntity {
 
     @Schema(description = "出资方 CostBearerEnum")
     @TableField(value = "cost_bearer")
-    private Integer costBearer;
+    private CostBearerEnum costBearer;
 
     @Schema(description = "预算总额（分）")
     @TableField(value = "total_amount")

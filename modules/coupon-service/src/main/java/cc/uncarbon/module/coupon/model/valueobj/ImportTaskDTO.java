@@ -1,7 +1,7 @@
 package cc.uncarbon.module.coupon.model.valueobj;
 
 
-import cc.uncarbon.framework.helium.db.enums.EnabledStatusEnum;
+import cc.uncarbon.module.coupon.enums.ImportTaskStatusEnum;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -36,10 +36,10 @@ public class ImportTaskDTO implements Serializable {
     private Long fileMetaId;
 
     @Schema(description = "文件SHA-256")
-    private Bpchar fileSha256;
+    private String fileSha256;
 
     @Schema(description = "任务状态 ImportTaskStatusEnum")
-    private EnabledStatusEnum status;
+    private ImportTaskStatusEnum status;
 
     @Schema(description = "总行数")
     private Integer totalCount;

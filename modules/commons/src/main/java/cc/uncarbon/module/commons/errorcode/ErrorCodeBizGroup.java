@@ -36,4 +36,9 @@ public class ErrorCodeBizGroup {
      */
     public String ADMIN_API = "04";
 
+    /**
+     * 优惠券中台
+     */
+    public String COUPON = "20";
+
 }

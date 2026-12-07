@@ -2,7 +2,7 @@ package cc.uncarbon.module.coupon.dal.entity;
 
 
 import cc.uncarbon.framework.helium.db.entity.AbstractTenantGenericEntity;
-import cc.uncarbon.framework.helium.db.enums.EnabledStatusEnum;
+import cc.uncarbon.module.coupon.enums.RedeemCodeStatusEnum;
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
@@ -15,6 +15,7 @@ import lombok.NoArgsConstructor;
 import lombok.experimental.Accessors;
 
 import java.io.Serial;
+import java.time.Instant;
 
 /**
  * 兑换码（一码一用）
@@ -41,15 +42,15 @@ public class RedeemCodeEntity extends AbstractTenantGenericEntity {
 
     @Schema(description = "兑换码哈希值，不存明文")
     @TableField(value = "code_hash")
-    private Bpchar codeHash;
+    private String codeHash;
 
     @Schema(description = "兑换码后N位，客服核对用")
     @TableField(value = "code_suffix")
-    private Bpchar codeSuffix;
+    private String codeSuffix;
 
     @Schema(description = "码状态 RedeemCodeStatusEnum")
     @TableField(value = "status")
-    private EnabledStatusEnum status;
+    private RedeemCodeStatusEnum status;
 
     @Schema(description = "兑换用户编号")
     @TableField(value = "redeemed_user_no")
@@ -57,7 +58,7 @@ public class RedeemCodeEntity extends AbstractTenantGenericEntity {
 
     @Schema(description = "兑换时刻")
     @TableField(value = "redeemed_at")
-    private Timestamptz redeemedAt;
+    private Instant redeemedAt;
 
     @Schema(description = "兑换得到的券实例ID")
     @TableField(value = "instance_id")

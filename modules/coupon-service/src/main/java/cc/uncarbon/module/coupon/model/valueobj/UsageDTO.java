@@ -1,7 +1,7 @@
 package cc.uncarbon.module.coupon.model.valueobj;
 
 
-import cc.uncarbon.framework.helium.db.enums.EnabledStatusEnum;
+import cc.uncarbon.module.coupon.enums.UsageStatusEnum;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -39,7 +39,7 @@ public class UsageDTO implements Serializable {
     private String userNo;
 
     @Schema(description = "核销单状态 UsageStatusEnum")
-    private EnabledStatusEnum status;
+    private UsageStatusEnum status;
 
     @Schema(description = "商品应付基数（分），已扣单品促销，不含运费")
     private Long goodsAmount;
@@ -54,18 +54,18 @@ public class UsageDTO implements Serializable {
     private Long payAmount;
 
     @Schema(description = "锁定超时时刻")
-    private Timestamptz lockExpireAt;
+    private Instant lockExpireAt;
 
     @Schema(description = "确认时刻")
-    private Timestamptz confirmedAt;
+    private Instant confirmedAt;
 
     @Schema(description = "计价引擎版本")
     private String engineVersion;
 
     @Schema(description = "精简计价过程快照")
-    private Jsonb pricingTrace;
+    private String pricingTrace;
 
     @Schema(description = "锁券入参快照（行项目与标签）")
-    private Jsonb requestSnapshot;
+    private String requestSnapshot;
 
 }

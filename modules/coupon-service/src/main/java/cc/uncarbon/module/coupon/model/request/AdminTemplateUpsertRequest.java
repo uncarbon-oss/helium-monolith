@@ -1,8 +1,9 @@
 package cc.uncarbon.module.coupon.model.request;
 
 
-import cc.uncarbon.framework.helium.db.enums.EnabledStatusEnum;
 import cc.uncarbon.framework.helium.db.enums.YesOrNoEnum;
+import cc.uncarbon.module.coupon.enums.OwnerTypeEnum;
+import cc.uncarbon.module.coupon.enums.TemplateStatusEnum;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -47,7 +48,7 @@ public class AdminTemplateUpsertRequest implements Serializable {
 
     @Schema(description = "出券方 OwnerTypeEnum", requiredMode = Schema.RequiredMode.REQUIRED)
     @NotNull(message = "出券方 OwnerTypeEnum必填")
-    private Integer ownerType;
+    private OwnerTypeEnum ownerType;
 
     @Schema(description = "店铺编号（业务方的值），平台券为空串", requiredMode = Schema.RequiredMode.REQUIRED)
     @Size(max = 64, message = "店铺编号（业务方的值），平台券为空串最长{max}位")
@@ -56,7 +57,7 @@ public class AdminTemplateUpsertRequest implements Serializable {
 
     @Schema(description = "母版状态 TemplateStatusEnum", requiredMode = Schema.RequiredMode.REQUIRED)
     @NotNull(message = "母版状态 TemplateStatusEnum必填")
-    private EnabledStatusEnum status;
+    private TemplateStatusEnum status;
 
     @Schema(description = "当前已发布版本ID")
     private Long currentVersionId;

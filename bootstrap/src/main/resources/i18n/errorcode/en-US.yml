@@ -108,3 +108,37 @@ A02011: Invalid file name
 B02001: File upload failed, please contact the administrator
 B02002: File download failed, please contact the administrator
 B02003: Storage point {} does not exist or lacks detailed configuration
+
+---  # CouponErrorCodeEnum
+A20001: Invalid signature or AppKey
+A20002: Timestamp out of the allowed window or duplicate nonce
+A20003: Invalid request parameters
+B20001: The business line has been disabled
+B20002: The request body does not match the original request with the same request_no
+B20101: The coupon does not exist
+B20102: This coupon is no longer available
+B20103: This coupon has expired or is not yet effective
+B20104: Spend {} more to use this coupon
+B20105: The selected coupons cannot be used together
+B20106: This coupon is not available in the current time window
+B20107: The discount details have changed, please review and try again
+B20108: The coupon status has changed, please place the order again
+B20109: The order discount details have changed, please return to the cart and try again
+B20201: The event has not started yet or has already ended
+B20202: This coupon has all been claimed
+B20203: You have already claimed it
+B20204: You have claimed it today, come back tomorrow
+B20205: Claiming too frequently, please try again in {} minutes
+B20206: This coupon is not available for you to claim
+B20207: The event is extremely popular, please try again later
+B20209: The coupon service is busy, please try again later
+B20301: The redeem code is invalid or has already been used
+B20302: Too many attempts, please try again in {} minutes
+B20303: You have already redeemed it
+B20304: Please complete the security verification to continue
+B20401: The current status does not allow this operation
+B20402: The data has been modified by someone else, please refresh and try again
+B20403: You cannot review content you submitted yourself
+B20404: An unfinished draft or pending-review version already exists
+B20405: Please terminate all plans under this template first
+B20501: Insufficient budget

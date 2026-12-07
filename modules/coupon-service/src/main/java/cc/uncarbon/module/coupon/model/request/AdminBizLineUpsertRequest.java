@@ -37,7 +37,7 @@ public class AdminBizLineUpsertRequest implements Serializable {
 
     @Schema(description = "币种", requiredMode = Schema.RequiredMode.REQUIRED)
     @NotNull(message = "币种必填")
-    private Bpchar currency;
+    private String currency;
 
     @Schema(description = "锁券超时秒数", requiredMode = Schema.RequiredMode.REQUIRED)
     @NotNull(message = "锁券超时秒数必填")

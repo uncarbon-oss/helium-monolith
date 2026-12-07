@@ -2,7 +2,9 @@ package cc.uncarbon.module.coupon.dal.entity;
 
 
 import cc.uncarbon.framework.helium.db.entity.AbstractTenantGenericEntity;
-import cc.uncarbon.framework.helium.db.enums.EnabledStatusEnum;
+import cc.uncarbon.module.coupon.enums.IssueChannelEnum;
+import cc.uncarbon.module.coupon.enums.IssuePlanStatusEnum;
+import cc.uncarbon.module.coupon.enums.ReceivePeriodEnum;
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
@@ -15,6 +17,7 @@ import lombok.NoArgsConstructor;
 import lombok.experimental.Accessors;
 
 import java.io.Serial;
+import java.time.Instant;
 
 /**
  * 投放计划
@@ -57,19 +60,19 @@ public class IssuePlanEntity extends AbstractTenantGenericEntity {
 
     @Schema(description = "发放渠道 IssueChannelEnum")
     @TableField(value = "issue_channel")
-    private Integer issueChannel;
+    private IssueChannelEnum issueChannel;
 
     @Schema(description = "计划状态 IssuePlanStatusEnum")
     @TableField(value = "status")
-    private EnabledStatusEnum status;
+    private IssuePlanStatusEnum status;
 
     @Schema(description = "发放开始时刻（含）")
     @TableField(value = "start_at")
-    private Timestamptz startAt;
+    private Instant startAt;
 
     @Schema(description = "发放结束时刻（不含）")
     @TableField(value = "end_at")
-    private Timestamptz endAt;
+    private Instant endAt;
 
     @Schema(description = "计划总量")
     @TableField(value = "total_quantity")
@@ -85,7 +88,7 @@ public class IssuePlanEntity extends AbstractTenantGenericEntity {
 
     @Schema(description = "周期限领周期 ReceivePeriodEnum")
     @TableField(value = "receive_period")
-    private Integer receivePeriod;
+    private ReceivePeriodEnum receivePeriod;
 
     @Schema(description = "每人每周期限领，0=不限")
     @TableField(value = "per_user_period_limit")
@@ -105,7 +108,7 @@ public class IssuePlanEntity extends AbstractTenantGenericEntity {
 
     @Schema(description = "提交审核时刻")
     @TableField(value = "submitted_at")
-    private Timestamptz submittedAt;
+    private Instant submittedAt;
 
     @Schema(description = "审核人")
     @TableField(value = "reviewed_by")
@@ -113,7 +116,7 @@ public class IssuePlanEntity extends AbstractTenantGenericEntity {
 
     @Schema(description = "审核时刻")
     @TableField(value = "reviewed_at")
-    private Timestamptz reviewedAt;
+    private Instant reviewedAt;
 
     @Schema(description = "乐观锁版本号")
     @TableField(value = "revision")

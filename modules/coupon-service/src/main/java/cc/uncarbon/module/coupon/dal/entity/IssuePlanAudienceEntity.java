@@ -2,6 +2,7 @@ package cc.uncarbon.module.coupon.dal.entity;
 
 
 import cc.uncarbon.framework.helium.db.entity.AbstractTenantGenericEntity;
+import cc.uncarbon.module.coupon.enums.AudienceRuleKindEnum;
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
@@ -40,7 +41,7 @@ public class IssuePlanAudienceEntity extends AbstractTenantGenericEntity {
 
     @Schema(description = "规则类型 AudienceRuleKindEnum")
     @TableField(value = "rule_kind")
-    private Integer ruleKind;
+    private AudienceRuleKindEnum ruleKind;
 
     @Schema(description = "用户分群标签，如 user_seg:new")
     @TableField(value = "tag")

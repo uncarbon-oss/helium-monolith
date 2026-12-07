@@ -3,6 +3,8 @@ package cc.uncarbon.module.coupon.model.query;
 
 import cc.uncarbon.framework.helium.base.page.PageParam;
 import cc.uncarbon.framework.helium.base.page.PageQuery;
+import cc.uncarbon.module.coupon.enums.BudgetLogTypeEnum;
+import cc.uncarbon.module.coupon.enums.BudgetSourceTypeEnum;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -34,10 +36,10 @@ public class AdminBudgetLogListQuery implements Serializable, PageQuery {
     private Long poolId;
 
     @Schema(description = "流水类型 BudgetLogTypeEnum")
-    private Integer logType;
+    private BudgetLogTypeEnum logType;
 
     @Schema(description = "来源类型 BudgetSourceTypeEnum")
-    private Integer sourceType;
+    private BudgetSourceTypeEnum sourceType;
 
     @Schema(description = "来源记录ID；人工操作为0")
     private Long sourceId;

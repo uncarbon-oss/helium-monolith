@@ -1,7 +1,7 @@
 package cc.uncarbon.module.coupon.model.request;
 
 
-import cc.uncarbon.framework.helium.db.enums.EnabledStatusEnum;
+import cc.uncarbon.module.coupon.enums.IdempotentStatusEnum;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -12,6 +12,7 @@ import lombok.NoArgsConstructor;
 import lombok.experimental.Accessors;
 
 import java.io.Serializable;
+import java.time.Instant;
 
 /**
  * 开放API幂等记录-后台管理-新增/修改
@@ -41,17 +42,17 @@ public class AdminIdempotentUpsertRequest implements Serializable {
 
     @Schema(description = "请求体SHA-256", requiredMode = Schema.RequiredMode.REQUIRED)
     @NotNull(message = "请求体SHA-256必填")
-    private Bpchar requestHash;
+    private String requestHash;
 
     @Schema(description = "处理状态 IdempotentStatusEnum", requiredMode = Schema.RequiredMode.REQUIRED)
     @NotNull(message = "处理状态 IdempotentStatusEnum必填")
-    private EnabledStatusEnum processStatus;
+    private IdempotentStatusEnum processStatus;
 
     @Schema(description = "首次处理的响应快照")
-    private Jsonb responseBody;
+    private String responseBody;
 
     @Schema(description = "过期时刻", requiredMode = Schema.RequiredMode.REQUIRED)
     @NotNull(message = "过期时刻必填")
-    private Timestamptz expireAt;
+    private Instant expireAt;
 
 }

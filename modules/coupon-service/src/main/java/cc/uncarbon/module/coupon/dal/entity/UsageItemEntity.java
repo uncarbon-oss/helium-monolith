@@ -2,6 +2,7 @@ package cc.uncarbon.module.coupon.dal.entity;
 
 
 import cc.uncarbon.framework.helium.db.entity.AbstractTenantGenericEntity;
+import cc.uncarbon.module.coupon.enums.PricingNodeEnum;
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
@@ -44,7 +45,7 @@ public class UsageItemEntity extends AbstractTenantGenericEntity {
 
     @Schema(description = "计价节点")
     @TableField(value = "pricing_node")
-    private Integer pricingNode;
+    private PricingNodeEnum pricingNode;
 
     @Schema(description = "该券在本单的优惠额（分）")
     @TableField(value = "discount_amount")

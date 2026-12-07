@@ -1,6 +1,7 @@
 package cc.uncarbon.module.coupon.model.request;
 
 
+import cc.uncarbon.module.coupon.enums.PricingNodeEnum;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
@@ -32,7 +33,7 @@ public class AdminUsageItemUpsertRequest implements Serializable {
 
     @Schema(description = "计价节点", requiredMode = Schema.RequiredMode.REQUIRED)
     @NotNull(message = "计价节点必填")
-    private Integer pricingNode;
+    private PricingNodeEnum pricingNode;
 
     @Schema(description = "该券在本单的优惠额（分）", requiredMode = Schema.RequiredMode.REQUIRED)
     @NotNull(message = "该券在本单的优惠额（分）必填")

@@ -2,7 +2,6 @@ package cc.uncarbon.module.coupon.dal.entity;
 
 
 import cc.uncarbon.framework.helium.db.entity.AbstractTenantGenericEntity;
-import cc.uncarbon.framework.helium.db.enums.EnabledStatusEnum;
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
@@ -45,11 +44,11 @@ public class StateLogEntity extends AbstractTenantGenericEntity {
 
     @Schema(description = "原状态值")
     @TableField(value = "from_status")
-    private EnabledStatusEnum fromStatus;
+    private Integer fromStatus;
 
     @Schema(description = "新状态值")
     @TableField(value = "to_status")
-    private EnabledStatusEnum toStatus;
+    private Integer toStatus;
 
     @Schema(description = "触发事件，如 CONFIRM、APPROVE")
     @TableField(value = "event_code")

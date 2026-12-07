@@ -78,6 +78,7 @@
         <module>modules/tenant-service</module>
         <module>modules/file-contract</module>
         <module>modules/file-service</module>
+        <module>modules/coupon-contract</module>
         <module>modules/coupon-service</module>
     </modules>
 

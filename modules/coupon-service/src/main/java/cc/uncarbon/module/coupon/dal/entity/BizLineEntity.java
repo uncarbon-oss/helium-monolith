@@ -3,6 +3,7 @@ package cc.uncarbon.module.coupon.dal.entity;
 
 import cc.uncarbon.framework.helium.db.entity.AbstractTenantGenericEntity;
 import cc.uncarbon.framework.helium.db.enums.EnabledStatusEnum;
+import cc.uncarbon.module.coupon.enums.PartialRefundPolicyEnum;
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
@@ -45,7 +46,7 @@ public class BizLineEntity extends AbstractTenantGenericEntity {
 
     @Schema(description = "币种")
     @TableField(value = "currency")
-    private Bpchar currency;
+    private String currency;
 
     @Schema(description = "锁券超时秒数")
     @TableField(value = "lock_timeout_seconds")
@@ -53,7 +54,7 @@ public class BizLineEntity extends AbstractTenantGenericEntity {
 
     @Schema(description = "部分退款默认策略 PartialRefundPolicyEnum")
     @TableField(value = "partial_refund_policy")
-    private Integer partialRefundPolicy;
+    private PartialRefundPolicyEnum partialRefundPolicy;
 
     @Schema(description = "补偿券最小面额（分），低于此值不补发")
     @TableField(value = "min_compensation_amount")

@@ -3,6 +3,7 @@ package cc.uncarbon.module.coupon.model.query;
 
 import cc.uncarbon.framework.helium.base.page.PageParam;
 import cc.uncarbon.framework.helium.base.page.PageQuery;
+import cc.uncarbon.module.coupon.enums.CostBearerEnum;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -37,7 +38,7 @@ public class AdminBudgetPoolListQuery implements Serializable, PageQuery {
     private String name;
 
     @Schema(description = "出资方 CostBearerEnum")
-    private Integer costBearer;
+    private CostBearerEnum costBearer;
 
     @Schema(description = "预算总额（分）")
     private Long totalAmount;

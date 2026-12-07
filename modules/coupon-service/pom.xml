@@ -30,11 +30,22 @@
             <version>${commons.version}</version>
         </dependency>
 
+        <dependency>
+            <groupId>cc.uncarbon.module</groupId>
+            <artifactId>coupon-contract</artifactId>
+            <version>${coupon.version}</version>
+        </dependency>
+
 
         <!-- 引用框架启动包 -->
         <dependency>
             <groupId>cc.uncarbon.framework</groupId>
             <artifactId>helium-starter-db-mybatis-plus</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>cc.uncarbon.framework</groupId>
+            <artifactId>helium-starter-redis</artifactId>
         </dependency>
     </dependencies>
 </project>

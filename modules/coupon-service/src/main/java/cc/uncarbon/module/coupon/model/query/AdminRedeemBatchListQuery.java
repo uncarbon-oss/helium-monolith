@@ -4,6 +4,7 @@ package cc.uncarbon.module.coupon.model.query;
 import cc.uncarbon.framework.helium.base.page.PageParam;
 import cc.uncarbon.framework.helium.base.page.PageQuery;
 import cc.uncarbon.framework.helium.db.enums.EnabledStatusEnum;
+import cc.uncarbon.module.coupon.enums.RedeemCodeKindEnum;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -38,7 +39,7 @@ public class AdminRedeemBatchListQuery implements Serializable, PageQuery {
     private String batchSn;
 
     @Schema(description = "码类型 RedeemCodeKindEnum")
-    private Integer codeKind;
+    private RedeemCodeKindEnum codeKind;
 
     @Schema(description = "通用口令明文，一码一用时为NULL")
     private String sharedCode;

@@ -1,6 +1,7 @@
 package cc.uncarbon.module.coupon.model.valueobj;
 
 
+import cc.uncarbon.module.coupon.enums.TagRuleKindEnum;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -32,7 +33,7 @@ public class TemplateTagRuleDTO implements Serializable {
     private Long versionId;
 
     @Schema(description = "规则类型 TagRuleKindEnum")
-    private Integer ruleKind;
+    private TagRuleKindEnum ruleKind;
 
     @Schema(description = "标签，如 cat:fresh、act:double11")
     private String tag;

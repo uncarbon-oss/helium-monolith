@@ -1,8 +1,8 @@
 package cc.uncarbon.module.coupon.model.valueobj;
 
 
-import cc.uncarbon.framework.helium.db.enums.EnabledStatusEnum;
 import cc.uncarbon.framework.helium.db.enums.YesOrNoEnum;
+import cc.uncarbon.module.coupon.enums.*;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -52,7 +52,7 @@ public class InstanceDTO implements Serializable {
     private Integer receiveIndex;
 
     @Schema(description = "发放渠道 IssueChannelEnum")
-    private Integer issueChannel;
+    private IssueChannelEnum issueChannel;
 
     @Schema(description = "发放请求号")
     private String issueRequestNo;
@@ -61,16 +61,16 @@ public class InstanceDTO implements Serializable {
     private Integer issueRequestIndex;
 
     @Schema(description = "券状态 CouponInstanceStatusEnum")
-    private EnabledStatusEnum status;
+    private CouponInstanceStatusEnum status;
 
     @Schema(description = "作废原因 InvalidReasonEnum")
-    private Integer invalidReason;
+    private InvalidReasonEnum invalidReason;
 
     @Schema(description = "优惠类型快照")
-    private Integer couponType;
+    private CouponTypeEnum couponType;
 
     @Schema(description = "计价节点快照")
-    private Integer pricingNode;
+    private PricingNodeEnum pricingNode;
 
     @Schema(description = "叠加分组ID快照")
     private Long stackGroupId;
@@ -82,13 +82,13 @@ public class InstanceDTO implements Serializable {
     private Long thresholdAmount;
 
     @Schema(description = "生效时刻")
-    private Timestamptz effectiveAt;
+    private Instant effectiveAt;
 
     @Schema(description = "到期时刻（已按封顶时刻截断）")
-    private Timestamptz expireAt;
+    private Instant expireAt;
 
     @Schema(description = "完整规则快照（含范围规则），只读")
-    private Jsonb ruleSnapshot;
+    private String ruleSnapshot;
 
     @Schema(description = "补偿券对应的原券ID")
     private Long sourceInstanceId;
@@ -103,10 +103,10 @@ public class InstanceDTO implements Serializable {
     private Long currentUsageId;
 
     @Schema(description = "锁定时刻")
-    private Timestamptz lockedAt;
+    private Instant lockedAt;
 
     @Schema(description = "使用时刻")
-    private Timestamptz usedAt;
+    private Instant usedAt;
 
     @Schema(description = "过期或作废后，预算是否已释放")
     private YesOrNoEnum budgetReleasedFlag;

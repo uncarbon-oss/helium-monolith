@@ -1,6 +1,7 @@
 package cc.uncarbon.module.coupon.model.request;
 
 
+import cc.uncarbon.module.coupon.enums.TagRuleKindEnum;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -30,7 +31,7 @@ public class AdminTemplateTagRuleUpsertRequest implements Serializable {
 
     @Schema(description = "规则类型 TagRuleKindEnum", requiredMode = Schema.RequiredMode.REQUIRED)
     @NotNull(message = "规则类型 TagRuleKindEnum必填")
-    private Integer ruleKind;
+    private TagRuleKindEnum ruleKind;
 
     @Schema(description = "标签，如 cat:fresh、act:double11", requiredMode = Schema.RequiredMode.REQUIRED)
     @Size(max = 64, message = "标签，如 cat:fresh、act:double11最长{max}位")

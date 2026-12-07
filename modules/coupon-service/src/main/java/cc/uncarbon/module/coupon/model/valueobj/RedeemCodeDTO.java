@@ -1,7 +1,7 @@
 package cc.uncarbon.module.coupon.model.valueobj;
 
 
-import cc.uncarbon.framework.helium.db.enums.EnabledStatusEnum;
+import cc.uncarbon.module.coupon.enums.RedeemCodeStatusEnum;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -33,19 +33,19 @@ public class RedeemCodeDTO implements Serializable {
     private Long batchId;
 
     @Schema(description = "兑换码哈希值，不存明文")
-    private Bpchar codeHash;
+    private String codeHash;
 
     @Schema(description = "兑换码后N位，客服核对用")
-    private Bpchar codeSuffix;
+    private String codeSuffix;
 
     @Schema(description = "码状态 RedeemCodeStatusEnum")
-    private EnabledStatusEnum status;
+    private RedeemCodeStatusEnum status;
 
     @Schema(description = "兑换用户编号")
     private String redeemedUserNo;
 
     @Schema(description = "兑换时刻")
-    private Timestamptz redeemedAt;
+    private Instant redeemedAt;
 
     @Schema(description = "兑换得到的券实例ID")
     private Long instanceId;

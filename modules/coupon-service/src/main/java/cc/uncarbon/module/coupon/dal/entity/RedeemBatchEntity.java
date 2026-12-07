@@ -3,6 +3,7 @@ package cc.uncarbon.module.coupon.dal.entity;
 
 import cc.uncarbon.framework.helium.db.entity.AbstractTenantGenericEntity;
 import cc.uncarbon.framework.helium.db.enums.EnabledStatusEnum;
+import cc.uncarbon.module.coupon.enums.RedeemCodeKindEnum;
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
@@ -45,7 +46,7 @@ public class RedeemBatchEntity extends AbstractTenantGenericEntity {
 
     @Schema(description = "码类型 RedeemCodeKindEnum")
     @TableField(value = "code_kind")
-    private Integer codeKind;
+    private RedeemCodeKindEnum codeKind;
 
     @Schema(description = "通用口令明文，一码一用时为NULL")
     @TableField(value = "shared_code")

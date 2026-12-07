@@ -3,6 +3,7 @@ package cc.uncarbon.module.coupon.model.query;
 
 import cc.uncarbon.framework.helium.base.page.PageParam;
 import cc.uncarbon.framework.helium.base.page.PageQuery;
+import cc.uncarbon.module.coupon.enums.TagRuleKindEnum;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -34,7 +35,7 @@ public class AdminTemplateTagRuleListQuery implements Serializable, PageQuery {
     private Long versionId;
 
     @Schema(description = "规则类型 TagRuleKindEnum")
-    private Integer ruleKind;
+    private TagRuleKindEnum ruleKind;
 
     @Schema(description = "标签，如 cat:fresh、act:double11")
     private String tag;

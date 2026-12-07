@@ -3,7 +3,7 @@ package cc.uncarbon.module.coupon.model.query;
 
 import cc.uncarbon.framework.helium.base.page.PageParam;
 import cc.uncarbon.framework.helium.base.page.PageQuery;
-import cc.uncarbon.framework.helium.db.enums.EnabledStatusEnum;
+import cc.uncarbon.module.coupon.enums.IdempotentStatusEnum;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -41,15 +41,15 @@ public class AdminIdempotentListQuery implements Serializable, PageQuery {
     private String requestNo;
 
     @Schema(description = "请求体SHA-256")
-    private Bpchar requestHash;
+    private String requestHash;
 
     @Schema(description = "处理状态 IdempotentStatusEnum")
-    private EnabledStatusEnum processStatus;
+    private IdempotentStatusEnum processStatus;
 
     @Schema(description = "首次处理的响应快照")
-    private Jsonb responseBody;
+    private String responseBody;
 
     @Schema(description = "过期时刻")
-    private Timestamptz expireAt;
+    private Instant expireAt;
 
 }

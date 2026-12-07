@@ -2,7 +2,8 @@ package cc.uncarbon.module.coupon.dal.entity;
 
 
 import cc.uncarbon.framework.helium.db.entity.AbstractTenantGenericEntity;
-import cc.uncarbon.framework.helium.db.enums.EnabledStatusEnum;
+import cc.uncarbon.module.coupon.dal.jsonb.JsonbTypeHandler;
+import cc.uncarbon.module.coupon.enums.OutboxStatusEnum;
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
@@ -15,11 +16,12 @@ import lombok.NoArgsConstructor;
 import lombok.experimental.Accessors;
 
 import java.io.Serial;
+import java.time.Instant;
 
 /**
  * 事件发件箱
  */
-@TableName(value = "coupon_event_outbox")
+@TableName(value = "coupon_outbox", autoResultMap = true)
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
@@ -48,12 +50,12 @@ public class EventOutboxEntity extends AbstractTenantGenericEntity {
     private Long aggregateId;
 
     @Schema(description = "事件内容快照")
-    @TableField(value = "payload")
-    private Jsonb payload;
+    @TableField(value = "payload", typeHandler = JsonbTypeHandler.class)
+    private String payload;
 
     @Schema(description = "投递状态 OutboxStatusEnum")
     @TableField(value = "status")
-    private EnabledStatusEnum status;
+    private OutboxStatusEnum status;
 
     @Schema(description = "已尝试次数")
     @TableField(value = "attempt_count")
@@ -61,7 +63,7 @@ public class EventOutboxEntity extends AbstractTenantGenericEntity {
 
     @Schema(description = "下次投递时刻")
     @TableField(value = "next_attempt_at")
-    private Timestamptz nextAttemptAt;
+    private Instant nextAttemptAt;
 
     @Schema(description = "最近一次失败原因")
     @TableField(value = "last_error")

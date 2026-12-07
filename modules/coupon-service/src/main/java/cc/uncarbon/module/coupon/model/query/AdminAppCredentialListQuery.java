@@ -44,6 +44,6 @@ public class AdminAppCredentialListQuery implements Serializable, PageQuery {
     private EnabledStatusEnum status;
 
     @Schema(description = "过期时刻，NULL表示长期有效")
-    private Timestamptz expireAt;
+    private Instant expireAt;
 
 }

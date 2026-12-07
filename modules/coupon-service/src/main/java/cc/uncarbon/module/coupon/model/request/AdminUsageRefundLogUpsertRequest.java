@@ -1,6 +1,7 @@
 package cc.uncarbon.module.coupon.model.request;
 
 
+import cc.uncarbon.module.coupon.enums.RefundHandlingEnum;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -43,13 +44,13 @@ public class AdminUsageRefundLogUpsertRequest implements Serializable {
 
     @Schema(description = "处理方式 RefundHandlingEnum", requiredMode = Schema.RequiredMode.REQUIRED)
     @NotNull(message = "处理方式 RefundHandlingEnum必填")
-    private Integer handling;
+    private RefundHandlingEnum handling;
 
     @Schema(description = "补偿券ID")
     private Long compensationInstanceId;
 
     @Schema(description = "按行明细快照", requiredMode = Schema.RequiredMode.REQUIRED)
     @NotNull(message = "按行明细快照必填")
-    private Jsonb detail;
+    private String detail;
 
 }

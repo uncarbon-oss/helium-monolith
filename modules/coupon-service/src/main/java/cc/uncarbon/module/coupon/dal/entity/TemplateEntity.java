@@ -2,8 +2,9 @@ package cc.uncarbon.module.coupon.dal.entity;
 
 
 import cc.uncarbon.framework.helium.db.entity.AbstractTenantGenericEntity;
-import cc.uncarbon.framework.helium.db.enums.EnabledStatusEnum;
 import cc.uncarbon.framework.helium.db.enums.YesOrNoEnum;
+import cc.uncarbon.module.coupon.enums.OwnerTypeEnum;
+import cc.uncarbon.module.coupon.enums.TemplateStatusEnum;
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
@@ -54,7 +55,7 @@ public class TemplateEntity extends AbstractTenantGenericEntity {
 
     @Schema(description = "出券方 OwnerTypeEnum")
     @TableField(value = "owner_type")
-    private Integer ownerType;
+    private OwnerTypeEnum ownerType;
 
     @Schema(description = "店铺编号（业务方的值），平台券为空串")
     @TableField(value = "owner_no")
@@ -62,7 +63,7 @@ public class TemplateEntity extends AbstractTenantGenericEntity {
 
     @Schema(description = "母版状态 TemplateStatusEnum")
     @TableField(value = "status")
-    private EnabledStatusEnum status;
+    private TemplateStatusEnum status;
 
     @Schema(description = "当前已发布版本ID")
     @TableField(value = "current_version_id")

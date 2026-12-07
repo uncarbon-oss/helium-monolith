@@ -2,7 +2,7 @@ package cc.uncarbon.module.coupon.dal.entity;
 
 
 import cc.uncarbon.framework.helium.db.entity.AbstractTenantGenericEntity;
-import cc.uncarbon.framework.helium.db.enums.EnabledStatusEnum;
+import cc.uncarbon.module.coupon.enums.ImportTaskStatusEnum;
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
@@ -45,11 +45,11 @@ public class ImportTaskEntity extends AbstractTenantGenericEntity {
 
     @Schema(description = "文件SHA-256")
     @TableField(value = "file_sha256")
-    private Bpchar fileSha256;
+    private String fileSha256;
 
     @Schema(description = "任务状态 ImportTaskStatusEnum")
     @TableField(value = "status")
-    private EnabledStatusEnum status;
+    private ImportTaskStatusEnum status;
 
     @Schema(description = "总行数")
     @TableField(value = "total_count")

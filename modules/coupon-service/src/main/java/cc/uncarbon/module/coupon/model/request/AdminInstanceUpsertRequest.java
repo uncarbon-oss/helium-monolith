@@ -1,8 +1,8 @@
 package cc.uncarbon.module.coupon.model.request;
 
 
-import cc.uncarbon.framework.helium.db.enums.EnabledStatusEnum;
 import cc.uncarbon.framework.helium.db.enums.YesOrNoEnum;
+import cc.uncarbon.module.coupon.enums.*;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -13,6 +13,7 @@ import lombok.NoArgsConstructor;
 import lombok.experimental.Accessors;
 
 import java.io.Serializable;
+import java.time.Instant;
 
 /**
  * 券实例-后台管理-新增/修改
@@ -57,7 +58,7 @@ public class AdminInstanceUpsertRequest implements Serializable {
 
     @Schema(description = "发放渠道 IssueChannelEnum", requiredMode = Schema.RequiredMode.REQUIRED)
     @NotNull(message = "发放渠道 IssueChannelEnum必填")
-    private Integer issueChannel;
+    private IssueChannelEnum issueChannel;
 
     @Schema(description = "发放请求号", requiredMode = Schema.RequiredMode.REQUIRED)
     @Size(max = 64, message = "发放请求号最长{max}位")
@@ -70,18 +71,18 @@ public class AdminInstanceUpsertRequest implements Serializable {
 
     @Schema(description = "券状态 CouponInstanceStatusEnum", requiredMode = Schema.RequiredMode.REQUIRED)
     @NotNull(message = "券状态 CouponInstanceStatusEnum必填")
-    private EnabledStatusEnum status;
+    private CouponInstanceStatusEnum status;
 
     @Schema(description = "作废原因 InvalidReasonEnum")
-    private Integer invalidReason;
+    private InvalidReasonEnum invalidReason;
 
     @Schema(description = "优惠类型快照", requiredMode = Schema.RequiredMode.REQUIRED)
     @NotNull(message = "优惠类型快照必填")
-    private Integer couponType;
+    private CouponTypeEnum couponType;
 
     @Schema(description = "计价节点快照", requiredMode = Schema.RequiredMode.REQUIRED)
     @NotNull(message = "计价节点快照必填")
-    private Integer pricingNode;
+    private PricingNodeEnum pricingNode;
 
     @Schema(description = "叠加分组ID快照", requiredMode = Schema.RequiredMode.REQUIRED)
     @NotNull(message = "叠加分组ID快照必填")
@@ -97,15 +98,15 @@ public class AdminInstanceUpsertRequest implements Serializable {
 
     @Schema(description = "生效时刻", requiredMode = Schema.RequiredMode.REQUIRED)
     @NotNull(message = "生效时刻必填")
-    private Timestamptz effectiveAt;
+    private Instant effectiveAt;
 
     @Schema(description = "到期时刻（已按封顶时刻截断）", requiredMode = Schema.RequiredMode.REQUIRED)
     @NotNull(message = "到期时刻（已按封顶时刻截断）必填")
-    private Timestamptz expireAt;
+    private Instant expireAt;
 
     @Schema(description = "完整规则快照（含范围规则），只读", requiredMode = Schema.RequiredMode.REQUIRED)
     @NotNull(message = "完整规则快照（含范围规则），只读必填")
-    private Jsonb ruleSnapshot;
+    private String ruleSnapshot;
 
     @Schema(description = "补偿券对应的原券ID")
     private Long sourceInstanceId;
@@ -121,10 +122,10 @@ public class AdminInstanceUpsertRequest implements Serializable {
     private Long currentUsageId;
 
     @Schema(description = "锁定时刻")
-    private Timestamptz lockedAt;
+    private Instant lockedAt;
 
     @Schema(description = "使用时刻")
-    private Timestamptz usedAt;
+    private Instant usedAt;
 
     @Schema(description = "过期或作废后，预算是否已释放", requiredMode = Schema.RequiredMode.REQUIRED)
     @NotNull(message = "过期或作废后，预算是否已释放必填")

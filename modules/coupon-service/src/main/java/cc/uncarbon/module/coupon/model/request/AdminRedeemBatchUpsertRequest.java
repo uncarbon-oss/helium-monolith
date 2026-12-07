@@ -2,6 +2,7 @@ package cc.uncarbon.module.coupon.model.request;
 
 
 import cc.uncarbon.framework.helium.db.enums.EnabledStatusEnum;
+import cc.uncarbon.module.coupon.enums.RedeemCodeKindEnum;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -36,7 +37,7 @@ public class AdminRedeemBatchUpsertRequest implements Serializable {
 
     @Schema(description = "码类型 RedeemCodeKindEnum", requiredMode = Schema.RequiredMode.REQUIRED)
     @NotNull(message = "码类型 RedeemCodeKindEnum必填")
-    private Integer codeKind;
+    private RedeemCodeKindEnum codeKind;
 
     @Schema(description = "通用口令明文，一码一用时为NULL")
     @Size(max = 32, message = "通用口令明文，一码一用时为NULL最长{max}位")

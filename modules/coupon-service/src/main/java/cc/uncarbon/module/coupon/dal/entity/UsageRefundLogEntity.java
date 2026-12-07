@@ -2,6 +2,8 @@ package cc.uncarbon.module.coupon.dal.entity;
 
 
 import cc.uncarbon.framework.helium.db.entity.AbstractTenantGenericEntity;
+import cc.uncarbon.module.coupon.dal.jsonb.JsonbTypeHandler;
+import cc.uncarbon.module.coupon.enums.RefundHandlingEnum;
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
@@ -18,7 +20,7 @@ import java.io.Serial;
 /**
  * 退款流水（一笔退款 × 一张券一行）
  */
-@TableName(value = "coupon_usage_refund_log")
+@TableName(value = "coupon_usage_refund_log", autoResultMap = true)
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
@@ -52,14 +54,14 @@ public class UsageRefundLogEntity extends AbstractTenantGenericEntity {
 
     @Schema(description = "处理方式 RefundHandlingEnum")
     @TableField(value = "handling")
-    private Integer handling;
+    private RefundHandlingEnum handling;
 
     @Schema(description = "补偿券ID")
     @TableField(value = "compensation_instance_id")
     private Long compensationInstanceId;
 
     @Schema(description = "按行明细快照")
-    @TableField(value = "detail")
-    private Jsonb detail;
+    @TableField(value = "detail", typeHandler = JsonbTypeHandler.class)
+    private String detail;
 
 }

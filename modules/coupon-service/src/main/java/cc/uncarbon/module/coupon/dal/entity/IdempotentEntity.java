@@ -2,7 +2,8 @@ package cc.uncarbon.module.coupon.dal.entity;
 
 
 import cc.uncarbon.framework.helium.db.entity.AbstractTenantGenericEntity;
-import cc.uncarbon.framework.helium.db.enums.EnabledStatusEnum;
+import cc.uncarbon.module.coupon.dal.jsonb.JsonbTypeHandler;
+import cc.uncarbon.module.coupon.enums.IdempotentStatusEnum;
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
@@ -15,11 +16,12 @@ import lombok.NoArgsConstructor;
 import lombok.experimental.Accessors;
 
 import java.io.Serial;
+import java.time.Instant;
 
 /**
  * 开放API幂等记录
  */
-@TableName(value = "coupon_idempotent")
+@TableName(value = "coupon_idempotent", autoResultMap = true)
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
@@ -49,18 +51,18 @@ public class IdempotentEntity extends AbstractTenantGenericEntity {
 
     @Schema(description = "请求体SHA-256")
     @TableField(value = "request_hash")
-    private Bpchar requestHash;
+    private String requestHash;
 
     @Schema(description = "处理状态 IdempotentStatusEnum")
     @TableField(value = "process_status")
-    private EnabledStatusEnum processStatus;
+    private IdempotentStatusEnum processStatus;
 
     @Schema(description = "首次处理的响应快照")
-    @TableField(value = "response_body")
-    private Jsonb responseBody;
+    @TableField(value = "response_body", typeHandler = JsonbTypeHandler.class)
+    private String responseBody;
 
     @Schema(description = "过期时刻")
     @TableField(value = "expire_at")
-    private Timestamptz expireAt;
+    private Instant expireAt;
 
 }

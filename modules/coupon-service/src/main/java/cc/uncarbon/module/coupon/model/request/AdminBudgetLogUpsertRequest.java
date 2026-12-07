@@ -1,6 +1,8 @@
 package cc.uncarbon.module.coupon.model.request;
 
 
+import cc.uncarbon.module.coupon.enums.BudgetLogTypeEnum;
+import cc.uncarbon.module.coupon.enums.BudgetSourceTypeEnum;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -30,11 +32,11 @@ public class AdminBudgetLogUpsertRequest implements Serializable {
 
     @Schema(description = "流水类型 BudgetLogTypeEnum", requiredMode = Schema.RequiredMode.REQUIRED)
     @NotNull(message = "流水类型 BudgetLogTypeEnum必填")
-    private Integer logType;
+    private BudgetLogTypeEnum logType;
 
     @Schema(description = "来源类型 BudgetSourceTypeEnum", requiredMode = Schema.RequiredMode.REQUIRED)
     @NotNull(message = "来源类型 BudgetSourceTypeEnum必填")
-    private Integer sourceType;
+    private BudgetSourceTypeEnum sourceType;
 
     @Schema(description = "来源记录ID；人工操作为0", requiredMode = Schema.RequiredMode.REQUIRED)
     @NotNull(message = "来源记录ID；人工操作为0必填")

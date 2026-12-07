@@ -1,6 +1,7 @@
 package cc.uncarbon.module.coupon.model.request;
 
 
+import cc.uncarbon.module.coupon.enums.CostBearerEnum;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -35,7 +36,7 @@ public class AdminBudgetPoolUpsertRequest implements Serializable {
 
     @Schema(description = "出资方 CostBearerEnum", requiredMode = Schema.RequiredMode.REQUIRED)
     @NotNull(message = "出资方 CostBearerEnum必填")
-    private Integer costBearer;
+    private CostBearerEnum costBearer;
 
     @Schema(description = "预算总额（分）", requiredMode = Schema.RequiredMode.REQUIRED)
     @NotNull(message = "预算总额（分）必填")

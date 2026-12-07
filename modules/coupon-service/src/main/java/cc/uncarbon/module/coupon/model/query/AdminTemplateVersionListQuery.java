@@ -3,8 +3,8 @@ package cc.uncarbon.module.coupon.model.query;
 
 import cc.uncarbon.framework.helium.base.page.PageParam;
 import cc.uncarbon.framework.helium.base.page.PageQuery;
-import cc.uncarbon.framework.helium.db.enums.EnabledStatusEnum;
 import cc.uncarbon.framework.helium.db.enums.YesOrNoEnum;
+import cc.uncarbon.module.coupon.enums.*;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -39,13 +39,10 @@ public class AdminTemplateVersionListQuery implements Serializable, PageQuery {
     private Integer versionIndex;
 
     @Schema(description = "版本状态 TemplateVersionStatusEnum")
-    private EnabledStatusEnum status;
+    private TemplateVersionStatusEnum status;
 
     @Schema(description = "优惠类型 CouponTypeEnum")
-    private Integer couponType;
-
-    @Schema(description = "优惠类型 CouponTypeEnum")
-    private Integer couponType;
+    private CouponTypeEnum couponType;
 
     @Schema(description = "使用门槛（分）")
     private Long thresholdAmount;
@@ -69,28 +66,28 @@ public class AdminTemplateVersionListQuery implements Serializable, PageQuery {
     private YesOrNoEnum dynamicFaceValueFlag;
 
     @Schema(description = "有效期模式 ValidityModeEnum")
-    private Integer validityMode;
+    private ValidityModeEnum validityMode;
 
     @Schema(description = "固定日期开始时刻")
-    private Timestamptz validStartAt;
+    private Instant validStartAt;
 
     @Schema(description = "固定日期结束时刻；两者取早模式下为封顶时刻")
-    private Timestamptz validEndAt;
+    private Instant validEndAt;
 
     @Schema(description = "领取后N的N")
     private Integer relativeValue;
 
     @Schema(description = "领取后N的单位 ValidityUnitEnum")
-    private Integer relativeUnit;
+    private ValidityUnitEnum relativeUnit;
 
     @Schema(description = "日语义 DayBoundaryEnum")
-    private Integer dayBoundary;
+    private DayBoundaryEnum dayBoundary;
 
     @Schema(description = "领取后延迟生效秒数")
     private Integer effectiveDelaySeconds;
 
     @Schema(description = "计价节点 PricingNodeEnum")
-    private Integer pricingNode;
+    private PricingNodeEnum pricingNode;
 
     @Schema(description = "叠加分组ID")
     private Long stackGroupId;
@@ -102,16 +99,16 @@ public class AdminTemplateVersionListQuery implements Serializable, PageQuery {
     private Integer priority;
 
     @Schema(description = "出资方 CostBearerEnum")
-    private Integer costBearer;
+    private CostBearerEnum costBearer;
 
     @Schema(description = "平台出资比例千分比")
     private Integer platformSharePermille;
 
     @Schema(description = "部分退款策略覆盖：NULL=跟随业务线 1=不补偿 2=发补偿券")
-    private Integer partialRefundPolicy;
+    private PartialRefundPolicyEnum partialRefundPolicy;
 
     @Schema(description = "可用时段快照（按北京时间），NULL表示全天可用")
-    private Jsonb usableWindows;
+    private String usableWindows;
 
     @Schema(description = "变更说明")
     private String changeNote;
@@ -120,18 +117,18 @@ public class AdminTemplateVersionListQuery implements Serializable, PageQuery {
     private Long submittedBy;
 
     @Schema(description = "提交审核时刻")
-    private Timestamptz submittedAt;
+    private Instant submittedAt;
 
     @Schema(description = "审核人")
     private Long reviewedBy;
 
     @Schema(description = "审核时刻")
-    private Timestamptz reviewedAt;
+    private Instant reviewedAt;
 
     @Schema(description = "发布时刻")
-    private Timestamptz publishedAt;
+    private Instant publishedAt;
 
     @Schema(description = "经济字段与范围规则的哈希值，发布时写入")
-    private Bpchar contentHash;
+    private String contentHash;
 
 }

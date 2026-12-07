@@ -57,7 +57,7 @@ public class IssuePlanServiceImpl implements IssuePlanService {
                         // 发放开始时刻（含）
                         .eqIfPresent(IssuePlanEntity::getStartAt, query.getStartAt())
                         // 发放结束时刻（不含）
-                        .eqIfPresent(IssuePlanEntity::getEndAt, query.getEndAt())
+                        .eqIfPresent(IssuePlanEntity::getEndAt, query.getPlanEndAt())
                         // 计划总量
                         .eqIfPresent(IssuePlanEntity::getTotalQuantity, query.getTotalQuantity())
                         // 已发放数量

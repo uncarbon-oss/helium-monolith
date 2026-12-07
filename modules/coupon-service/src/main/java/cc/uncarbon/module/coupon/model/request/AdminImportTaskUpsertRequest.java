@@ -1,7 +1,7 @@
 package cc.uncarbon.module.coupon.model.request;
 
 
-import cc.uncarbon.framework.helium.db.enums.EnabledStatusEnum;
+import cc.uncarbon.module.coupon.enums.ImportTaskStatusEnum;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
@@ -33,11 +33,11 @@ public class AdminImportTaskUpsertRequest implements Serializable {
 
     @Schema(description = "文件SHA-256", requiredMode = Schema.RequiredMode.REQUIRED)
     @NotNull(message = "文件SHA-256必填")
-    private Bpchar fileSha256;
+    private String fileSha256;
 
     @Schema(description = "任务状态 ImportTaskStatusEnum", requiredMode = Schema.RequiredMode.REQUIRED)
     @NotNull(message = "任务状态 ImportTaskStatusEnum必填")
-    private EnabledStatusEnum status;
+    private ImportTaskStatusEnum status;
 
     @Schema(description = "总行数", requiredMode = Schema.RequiredMode.REQUIRED)
     @NotNull(message = "总行数必填")

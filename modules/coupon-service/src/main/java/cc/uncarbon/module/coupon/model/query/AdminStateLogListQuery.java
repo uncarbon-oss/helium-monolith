@@ -3,7 +3,6 @@ package cc.uncarbon.module.coupon.model.query;
 
 import cc.uncarbon.framework.helium.base.page.PageParam;
 import cc.uncarbon.framework.helium.base.page.PageQuery;
-import cc.uncarbon.framework.helium.db.enums.EnabledStatusEnum;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -38,10 +37,10 @@ public class AdminStateLogListQuery implements Serializable, PageQuery {
     private Long entityId;
 
     @Schema(description = "原状态值")
-    private EnabledStatusEnum fromStatus;
+    private Integer fromStatus;
 
     @Schema(description = "新状态值")
-    private EnabledStatusEnum toStatus;
+    private Integer toStatus;
 
     @Schema(description = "触发事件，如 CONFIRM、APPROVE")
     private String eventCode;

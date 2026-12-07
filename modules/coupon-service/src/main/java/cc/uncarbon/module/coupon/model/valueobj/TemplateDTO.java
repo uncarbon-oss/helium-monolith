@@ -1,8 +1,9 @@
 package cc.uncarbon.module.coupon.model.valueobj;
 
 
-import cc.uncarbon.framework.helium.db.enums.EnabledStatusEnum;
 import cc.uncarbon.framework.helium.db.enums.YesOrNoEnum;
+import cc.uncarbon.module.coupon.enums.OwnerTypeEnum;
+import cc.uncarbon.module.coupon.enums.TemplateStatusEnum;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -43,13 +44,13 @@ public class TemplateDTO implements Serializable {
     private String description;
 
     @Schema(description = "出券方 OwnerTypeEnum")
-    private Integer ownerType;
+    private OwnerTypeEnum ownerType;
 
     @Schema(description = "店铺编号（业务方的值），平台券为空串")
     private String ownerNo;
 
     @Schema(description = "母版状态 TemplateStatusEnum")
-    private EnabledStatusEnum status;
+    private TemplateStatusEnum status;
 
     @Schema(description = "当前已发布版本ID")
     private Long currentVersionId;

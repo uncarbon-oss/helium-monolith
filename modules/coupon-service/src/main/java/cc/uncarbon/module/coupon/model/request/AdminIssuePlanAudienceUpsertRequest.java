@@ -1,6 +1,7 @@
 package cc.uncarbon.module.coupon.model.request;
 
 
+import cc.uncarbon.module.coupon.enums.AudienceRuleKindEnum;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -30,7 +31,7 @@ public class AdminIssuePlanAudienceUpsertRequest implements Serializable {
 
     @Schema(description = "规则类型 AudienceRuleKindEnum", requiredMode = Schema.RequiredMode.REQUIRED)
     @NotNull(message = "规则类型 AudienceRuleKindEnum必填")
-    private Integer ruleKind;
+    private AudienceRuleKindEnum ruleKind;
 
     @Schema(description = "用户分群标签，如 user_seg:new", requiredMode = Schema.RequiredMode.REQUIRED)
     @Size(max = 64, message = "用户分群标签，如 user_seg:new最长{max}位")

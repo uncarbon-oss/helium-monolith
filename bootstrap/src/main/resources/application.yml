@@ -46,6 +46,12 @@ app-api:
     # 登录
     - /app/v1/auth/login
 
+--- # 优惠券
+coupon:
+  lock:
+    # 互斥锁实现：redis（默认）| pg（PG advisory 降级实现，须在事务内使用）
+    provider: redis
+
 --- # 日志
 logging:
   file:
