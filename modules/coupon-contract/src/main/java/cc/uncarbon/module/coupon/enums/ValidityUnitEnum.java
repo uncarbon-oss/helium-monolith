@@ -13,15 +13,15 @@ import lombok.Getter;
 @EnumDict(name = "有效期单位")
 @Getter
 @AllArgsConstructor
-public enum ValidityUnitEnum implements BaseEnum<String> {
+public enum ValidityUnitEnum implements BaseEnum<Integer> {
 
-    MINUTE("minute", "分钟"),
-    HOUR("hour", "小时"),
-    DAY("day", "天"),
+    MINUTE(1, "分钟"),
+    HOUR(2, "小时"),
+    DAY(3, "天"),
 
 
     ;@EnumValue
-    private final String value;
+    private final Integer value;
     private final String label;
 
 }

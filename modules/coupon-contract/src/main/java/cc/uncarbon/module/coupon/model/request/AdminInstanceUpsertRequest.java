@@ -54,7 +54,7 @@ public class AdminInstanceUpsertRequest implements Serializable {
 
     @Schema(description = "该用户在该计划下领取的第几张，从1递增", requiredMode = Schema.RequiredMode.REQUIRED)
     @NotNull(message = "该用户在该计划下领取的第几张，从1递增必填")
-    private Integer receiveIndex;
+    private Integer receiveSeq;
 
     @Schema(description = "发放渠道 IssueChannelEnum", requiredMode = Schema.RequiredMode.REQUIRED)
     @NotNull(message = "发放渠道 IssueChannelEnum必填")
@@ -67,7 +67,7 @@ public class AdminInstanceUpsertRequest implements Serializable {
 
     @Schema(description = "同一发放请求内的序号，从1递增", requiredMode = Schema.RequiredMode.REQUIRED)
     @NotNull(message = "同一发放请求内的序号，从1递增必填")
-    private Integer issueRequestIndex;
+    private Integer issueRequestSeq;
 
     @Schema(description = "券状态 CouponInstanceStatusEnum", requiredMode = Schema.RequiredMode.REQUIRED)
     @NotNull(message = "券状态 CouponInstanceStatusEnum必填")
@@ -86,7 +86,7 @@ public class AdminInstanceUpsertRequest implements Serializable {
 
     @Schema(description = "叠加分组ID快照", requiredMode = Schema.RequiredMode.REQUIRED)
     @NotNull(message = "叠加分组ID快照必填")
-    private Long stackGroupId;
+    private Long stackGroupIdSnapshot;
 
     @Schema(description = "面额（分）：满减额或折扣封顶", requiredMode = Schema.RequiredMode.REQUIRED)
     @NotNull(message = "面额（分）：满减额或折扣封顶必填")
@@ -94,7 +94,7 @@ public class AdminInstanceUpsertRequest implements Serializable {
 
     @Schema(description = "使用门槛快照（分）", requiredMode = Schema.RequiredMode.REQUIRED)
     @NotNull(message = "使用门槛快照（分）必填")
-    private Long thresholdAmount;
+    private Long thresholdAmountSnapshot;
 
     @Schema(description = "生效时刻", requiredMode = Schema.RequiredMode.REQUIRED)
     @NotNull(message = "生效时刻必填")
@@ -114,9 +114,9 @@ public class AdminInstanceUpsertRequest implements Serializable {
     @Schema(description = "补偿券对应的原核销单ID")
     private Long sourceUsageId;
 
-    @Schema(description = "补偿深度", requiredMode = Schema.RequiredMode.REQUIRED)
+    @Schema(description = "补偿深度 CompensationDepthEnum", requiredMode = Schema.RequiredMode.REQUIRED)
     @NotNull(message = "补偿深度必填")
-    private Integer compensationDepth;
+    private CompensationDepthEnum compensationDepth;
 
     @Schema(description = "当前占用该券的核销单ID")
     private Long currentUsageId;

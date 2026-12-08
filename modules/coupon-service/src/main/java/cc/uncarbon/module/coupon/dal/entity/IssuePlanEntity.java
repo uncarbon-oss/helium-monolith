@@ -58,6 +58,10 @@ public class IssuePlanEntity extends AbstractTenantGenericEntity {
     @TableField(value = "template_version_id")
     private Long templateVersionId;
 
+    @Schema(description = "待审的切换目标版本ID；仅在切换待审状态下有值，审批通过后写入template_version_id并清空")
+    @TableField(value = "pending_template_version_id")
+    private Long pendingTemplateVersionId;
+
     @Schema(description = "发放渠道 IssueChannelEnum")
     @TableField(value = "issue_channel")
     private IssueChannelEnum issueChannel;

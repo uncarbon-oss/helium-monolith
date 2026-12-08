@@ -14,6 +14,7 @@ import lombok.NoArgsConstructor;
 import lombok.experimental.Accessors;
 
 import java.io.Serial;
+import java.time.Instant;
 
 /**
  * 状态变更流水（只记资金相关与异常流转）
@@ -33,6 +34,12 @@ public class StateLogEntity extends AbstractTenantGenericEntity {
     @Schema(description = "主键ID")
     @TableId(type = IdType.AUTO)
     private Long id;
+
+    // 禁用更新
+    @TableField(exist = false)
+    private Instant updatedAt;
+    @TableField(exist = false)
+    private Long updatedBy;
 
     @Schema(description = "状态机编码，如 coupon_instance、issue_plan")
     @TableField(value = "machine_code")

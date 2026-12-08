@@ -16,6 +16,7 @@ import lombok.NoArgsConstructor;
 import lombok.experimental.Accessors;
 
 import java.io.Serial;
+import java.time.Instant;
 
 /**
  * 预算流水（只追加）
@@ -35,6 +36,12 @@ public class BudgetLogEntity extends AbstractTenantGenericEntity {
     @Schema(description = "主键ID")
     @TableId(type = IdType.AUTO)
     private Long id;
+
+    // 禁用更新
+    @TableField(exist = false)
+    private Instant updatedAt;
+    @TableField(exist = false)
+    private Long updatedBy;
 
     @Schema(description = "预算池ID")
     @TableField(value = "pool_id")

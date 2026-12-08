@@ -53,13 +53,13 @@ public class InstanceServiceImpl implements InstanceService {
                         // 预算池ID（发放时确定）
                         .eqIfPresent(InstanceEntity::getBudgetPoolId, query.getBudgetPoolId())
                         // 该用户在该计划下领取的第几张，从1递增
-                        .eqIfPresent(InstanceEntity::getReceiveIndex, query.getReceiveIndex())
+                        .eqIfPresent(InstanceEntity::getReceiveSeq, query.getReceiveSeq())
                         // 发放渠道 IssueChannelEnum
                         .eqIfPresent(InstanceEntity::getIssueChannel, query.getIssueChannel())
                         // 发放请求号
                         .likeIfPresent(InstanceEntity::getIssueRequestNo, query.getIssueRequestNo())
                         // 同一发放请求内的序号，从1递增
-                        .eqIfPresent(InstanceEntity::getIssueRequestIndex, query.getIssueRequestIndex())
+                        .eqIfPresent(InstanceEntity::getIssueRequestSeq, query.getIssueRequestSeq())
                         // 券状态 CouponInstanceStatusEnum
                         .eqIfPresent(InstanceEntity::getStatus, query.getStatus())
                         // 作废原因 InvalidReasonEnum
@@ -69,11 +69,11 @@ public class InstanceServiceImpl implements InstanceService {
                         // 计价节点快照
                         .eqIfPresent(InstanceEntity::getPricingNodeSnapshot, query.getPricingNodeSnapshot())
                         // 叠加分组ID快照
-                        .eqIfPresent(InstanceEntity::getStackGroupId, query.getStackGroupId())
+                        .eqIfPresent(InstanceEntity::getStackGroupIdSnapshot, query.getStackGroupIdSnapshot())
                         // 面额（分）：满减额或折扣封顶
                         .eqIfPresent(InstanceEntity::getFaceAmount, query.getFaceAmount())
                         // 使用门槛快照（分）
-                        .eqIfPresent(InstanceEntity::getThresholdAmount, query.getThresholdAmount())
+                        .eqIfPresent(InstanceEntity::getThresholdAmountSnapshot, query.getThresholdAmountSnapshot())
                         // 生效时刻
                         .eqIfPresent(InstanceEntity::getEffectiveAt, query.getEffectiveAt())
                         // 到期时刻（已按封顶时刻截断）

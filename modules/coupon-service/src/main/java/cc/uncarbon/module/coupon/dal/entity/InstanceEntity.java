@@ -63,8 +63,8 @@ public class InstanceEntity extends AbstractTenantGenericEntity {
     private Long budgetPoolId;
 
     @Schema(description = "该用户在该计划下领取的第几张，从1递增")
-    @TableField(value = "receive_index")
-    private Integer receiveIndex;
+    @TableField(value = "receive_seq")
+    private Integer receiveSeq;
 
     @Schema(description = "发放渠道 IssueChannelEnum")
     @TableField(value = "issue_channel")
@@ -75,8 +75,8 @@ public class InstanceEntity extends AbstractTenantGenericEntity {
     private String issueRequestNo;
 
     @Schema(description = "同一发放请求内的序号，从1递增")
-    @TableField(value = "issue_request_index")
-    private Integer issueRequestIndex;
+    @TableField(value = "issue_request_seq")
+    private Integer issueRequestSeq;
 
     @Schema(description = "券状态 CouponInstanceStatusEnum")
     @TableField(value = "status")
@@ -95,16 +95,16 @@ public class InstanceEntity extends AbstractTenantGenericEntity {
     private PricingNodeEnum pricingNodeSnapshot;
 
     @Schema(description = "叠加分组ID快照")
-    @TableField(value = "stack_group_id")
-    private Long stackGroupId;
+    @TableField(value = "stack_group_id_snapshot")
+    private Long stackGroupIdSnapshot;
 
     @Schema(description = "面额（分）：满减额或折扣封顶")
     @TableField(value = "face_amount")
     private Long faceAmount;
 
     @Schema(description = "使用门槛快照（分）")
-    @TableField(value = "threshold_amount")
-    private Long thresholdAmount;
+    @TableField(value = "threshold_amount_snapshot")
+    private Long thresholdAmountSnapshot;
 
     @Schema(description = "生效时刻")
     @TableField(value = "effective_at")
@@ -126,9 +126,9 @@ public class InstanceEntity extends AbstractTenantGenericEntity {
     @TableField(value = "source_usage_id")
     private Long sourceUsageId;
 
-    @Schema(description = "补偿深度")
+    @Schema(description = "补偿深度 CompensationDepthEnum")
     @TableField(value = "compensation_depth")
-    private Integer compensationDepth;
+    private CompensationDepthEnum compensationDepth;
 
     @Schema(description = "当前占用该券的核销单ID")
     @TableField(value = "current_usage_id")

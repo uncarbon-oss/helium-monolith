@@ -53,6 +53,10 @@ public class UsageEntity extends AbstractTenantGenericEntity {
     @TableField(value = "status")
     private UsageStatusEnum status;
 
+    @Schema(description = "同一订单的第几次锁券，从1递增；超时释放后重新锁定时新建一行并递增")
+    @TableField(value = "lock_seq")
+    private Integer lockSeq;
+
     @Schema(description = "商品应付基数（分），已扣单品促销，不含运费")
     @TableField(value = "goods_amount")
     private Long goodsAmount;

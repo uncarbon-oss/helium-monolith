@@ -31,9 +31,9 @@ public class AdminUsageItemUpsertRequest implements Serializable {
     @NotNull(message = "券实例ID必填")
     private Long instanceId;
 
-    @Schema(description = "计价节点", requiredMode = Schema.RequiredMode.REQUIRED)
-    @NotNull(message = "计价节点必填")
-    private PricingNodeEnum pricingNode;
+    @Schema(description = "计价节点快照", requiredMode = Schema.RequiredMode.REQUIRED)
+    @NotNull(message = "计价节点快照必填")
+    private PricingNodeEnum pricingNodeSnapshot;
 
     @Schema(description = "该券在本单的优惠额（分）", requiredMode = Schema.RequiredMode.REQUIRED)
     @NotNull(message = "该券在本单的优惠额（分）必填")

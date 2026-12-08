@@ -44,8 +44,8 @@ public class UsageItemServiceImpl implements UsageItemService {
                         .eqIfPresent(UsageItemEntity::getUsageId, query.getUsageId())
                         // 券实例ID
                         .eqIfPresent(UsageItemEntity::getInstanceId, query.getInstanceId())
-                        // 计价节点
-                        .eqIfPresent(UsageItemEntity::getPricingNode, query.getPricingNode())
+                        // 计价节点快照
+                        .eqIfPresent(UsageItemEntity::getPricingNodeSnapshot, query.getPricingNodeSnapshot())
                         // 该券在本单的优惠额（分）
                         .eqIfPresent(UsageItemEntity::getDiscountAmount, query.getDiscountAmount())
                         // 累计已冲回额（分）

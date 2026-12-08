@@ -33,7 +33,7 @@ public class AdminTemplateVersionUpsertRequest implements Serializable {
 
     @Schema(description = "版本序号，母版内从1递增", requiredMode = Schema.RequiredMode.REQUIRED)
     @NotNull(message = "版本序号，母版内从1递增必填")
-    private Integer versionIndex;
+    private Integer versionSeq;
 
     @Schema(description = "版本状态 TemplateVersionStatusEnum", requiredMode = Schema.RequiredMode.REQUIRED)
     @NotNull(message = "版本状态 TemplateVersionStatusEnum必填")

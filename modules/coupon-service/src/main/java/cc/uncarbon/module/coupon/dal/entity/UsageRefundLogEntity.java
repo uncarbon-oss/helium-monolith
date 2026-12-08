@@ -16,6 +16,7 @@ import lombok.NoArgsConstructor;
 import lombok.experimental.Accessors;
 
 import java.io.Serial;
+import java.time.Instant;
 
 /**
  * 退款流水（一笔退款 × 一张券一行）
@@ -35,6 +36,12 @@ public class UsageRefundLogEntity extends AbstractTenantGenericEntity {
     @Schema(description = "主键ID")
     @TableId(type = IdType.AUTO)
     private Long id;
+
+    // 禁用更新
+    @TableField(exist = false)
+    private Instant updatedAt;
+    @TableField(exist = false)
+    private Long updatedBy;
 
     @Schema(description = "所属核销单ID")
     @TableField(value = "usage_id")

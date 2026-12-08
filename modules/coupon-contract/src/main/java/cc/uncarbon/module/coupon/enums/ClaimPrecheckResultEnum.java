@@ -7,9 +7,9 @@ import lombok.Getter;
 
 
 /**
- * 领取预校验脚本返回码解释；value 与脚本返回码一致（0 起始、9 未就绪），非落库枚举故无 @EnumValue
+ * 领取预校验脚本返回码
  */
-@EnumDict(name = "领取预校验结果")
+@EnumDict(name = "领取预校验脚本返回码")
 @Getter
 @AllArgsConstructor
 public enum ClaimPrecheckResultEnum implements BaseEnum<Integer> {

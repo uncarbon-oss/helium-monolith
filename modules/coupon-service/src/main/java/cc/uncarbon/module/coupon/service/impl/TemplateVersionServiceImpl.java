@@ -43,7 +43,7 @@ public class TemplateVersionServiceImpl implements TemplateVersionService {
                         // 所属母版ID
                         .eqIfPresent(TemplateVersionEntity::getTemplateId, query.getTemplateId())
                         // 版本序号，母版内从1递增
-                        .eqIfPresent(TemplateVersionEntity::getVersionIndex, query.getVersionIndex())
+                        .eqIfPresent(TemplateVersionEntity::getVersionSeq, query.getVersionSeq())
                         // 版本状态 TemplateVersionStatusEnum
                         .eqIfPresent(TemplateVersionEntity::getStatus, query.getStatus())
                         // 优惠类型 CouponTypeEnum

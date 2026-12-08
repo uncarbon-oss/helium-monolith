@@ -34,7 +34,7 @@ public class TemplateVersionDTO implements Serializable {
     private Long templateId;
 
     @Schema(description = "版本序号，母版内从1递增")
-    private Integer versionIndex;
+    private Integer versionSeq;
 
     @Schema(description = "版本状态 TemplateVersionStatusEnum")
     private TemplateVersionStatusEnum status;

@@ -37,8 +37,8 @@ public class AdminUsageItemListQuery implements Serializable, PageQuery {
     @Schema(description = "券实例ID")
     private Long instanceId;
 
-    @Schema(description = "计价节点")
-    private PricingNodeEnum pricingNode;
+    @Schema(description = "计价节点快照")
+    private PricingNodeEnum pricingNodeSnapshot;
 
     @Schema(description = "该券在本单的优惠额（分）")
     private Long discountAmount;

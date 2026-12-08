@@ -68,6 +68,10 @@ public class BizLineEntity extends AbstractTenantGenericEntity {
     @TableField(value = "webhook_url")
     private String webhookUrl;
 
+    @Schema(description = "出站事件签名使用的凭证ID，NULL表示不投递事件")
+    @TableField(value = "outbound_credential_id")
+    private Long outboundCredentialId;
+
     @Schema(description = "状态 EnabledStatusEnum")
     @TableField(value = "status")
     private EnabledStatusEnum status;

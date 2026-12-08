@@ -43,8 +43,8 @@ public class TemplateVersionEntity extends AbstractTenantGenericEntity {
     private Long templateId;
 
     @Schema(description = "版本序号，母版内从1递增")
-    @TableField(value = "version_index")
-    private Integer versionIndex;
+    @TableField(value = "version_seq")
+    private Integer versionSeq;
 
     @Schema(description = "版本状态 TemplateVersionStatusEnum")
     @TableField(value = "status")

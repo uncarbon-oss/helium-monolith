@@ -43,9 +43,9 @@ public class UsageItemEntity extends AbstractTenantGenericEntity {
     @TableField(value = "instance_id")
     private Long instanceId;
 
-    @Schema(description = "计价节点")
-    @TableField(value = "pricing_node")
-    private PricingNodeEnum pricingNode;
+    @Schema(description = "计价节点快照")
+    @TableField(value = "pricing_node_snapshot")
+    private PricingNodeEnum pricingNodeSnapshot;
 
     @Schema(description = "该券在本单的优惠额（分）")
     @TableField(value = "discount_amount")
