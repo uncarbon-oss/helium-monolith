@@ -139,7 +139,7 @@ public class IssuePlanServiceImpl implements IssuePlanService {
 
     /*
     ----------------------------------------------------------------
-                        私有方法 private methods
+                        私有方法
     ----------------------------------------------------------------
      */
 

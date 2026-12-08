@@ -113,7 +113,7 @@ public class BudgetLogServiceImpl implements BudgetLogService {
 
     /*
     ----------------------------------------------------------------
-                        私有方法 private methods
+                        私有方法
     ----------------------------------------------------------------
      */
 

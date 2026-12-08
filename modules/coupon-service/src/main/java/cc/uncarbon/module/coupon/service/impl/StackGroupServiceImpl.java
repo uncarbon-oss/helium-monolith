@@ -105,7 +105,7 @@ public class StackGroupServiceImpl implements StackGroupService {
 
     /*
     ----------------------------------------------------------------
-                        私有方法 private methods
+                        私有方法
     ----------------------------------------------------------------
      */
 

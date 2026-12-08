@@ -111,7 +111,7 @@ public class BudgetPoolServiceImpl implements BudgetPoolService {
 
     /*
     ----------------------------------------------------------------
-                        私有方法 private methods
+                        私有方法
     ----------------------------------------------------------------
      */
 

@@ -111,7 +111,7 @@ public class RedeemBatchServiceImpl implements RedeemBatchService {
 
     /*
     ----------------------------------------------------------------
-                        私有方法 private methods
+                        私有方法
     ----------------------------------------------------------------
      */
 

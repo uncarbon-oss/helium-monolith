@@ -165,7 +165,7 @@ public class TemplateVersionServiceImpl implements TemplateVersionService {
 
     /*
     ----------------------------------------------------------------
-                        私有方法 private methods
+                        私有方法
     ----------------------------------------------------------------
      */
 

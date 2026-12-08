@@ -107,7 +107,7 @@ public class AppCredentialServiceImpl implements AppCredentialService {
 
     /*
     ----------------------------------------------------------------
-                        私有方法 private methods
+                        私有方法
     ----------------------------------------------------------------
      */
 

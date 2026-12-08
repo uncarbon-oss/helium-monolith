@@ -111,7 +111,7 @@ public class UsageRefundLogServiceImpl implements UsageRefundLogService {
 
     /*
     ----------------------------------------------------------------
-                        私有方法 private methods
+                        私有方法
     ----------------------------------------------------------------
      */
 

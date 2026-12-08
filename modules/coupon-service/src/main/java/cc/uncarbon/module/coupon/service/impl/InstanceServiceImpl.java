@@ -151,7 +151,7 @@ public class InstanceServiceImpl implements InstanceService {
 
     /*
     ----------------------------------------------------------------
-                        私有方法 private methods
+                        私有方法
     ----------------------------------------------------------------
      */
 

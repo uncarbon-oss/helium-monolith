@@ -111,7 +111,7 @@ public class RedeemCodeServiceImpl implements RedeemCodeService {
 
     /*
     ----------------------------------------------------------------
-                        私有方法 private methods
+                        私有方法
     ----------------------------------------------------------------
      */
 

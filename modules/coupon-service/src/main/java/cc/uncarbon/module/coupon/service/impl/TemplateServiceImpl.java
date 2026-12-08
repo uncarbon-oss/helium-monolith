@@ -117,7 +117,7 @@ public class TemplateServiceImpl implements TemplateService {
 
     /*
     ----------------------------------------------------------------
-                        私有方法 private methods
+                        私有方法
     ----------------------------------------------------------------
      */
 
