@@ -87,12 +87,12 @@ public class InstanceEntity extends AbstractTenantGenericEntity {
     private InvalidReasonEnum invalidReason;
 
     @Schema(description = "优惠类型快照")
-    @TableField(value = "coupon_type")
-    private CouponTypeEnum couponType;
+    @TableField(value = "coupon_type_snapshot")
+    private CouponTypeEnum couponTypeSnapshot;
 
     @Schema(description = "计价节点快照")
-    @TableField(value = "pricing_node")
-    private PricingNodeEnum pricingNode;
+    @TableField(value = "pricing_node_snapshot")
+    private PricingNodeEnum pricingNodeSnapshot;
 
     @Schema(description = "叠加分组ID快照")
     @TableField(value = "stack_group_id")

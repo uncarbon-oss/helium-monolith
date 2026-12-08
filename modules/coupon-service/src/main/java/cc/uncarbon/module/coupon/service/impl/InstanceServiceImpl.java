@@ -65,9 +65,9 @@ public class InstanceServiceImpl implements InstanceService {
                         // 作废原因 InvalidReasonEnum
                         .eqIfPresent(InstanceEntity::getInvalidReason, query.getInvalidReason())
                         // 优惠类型快照
-                        .eqIfPresent(InstanceEntity::getCouponType, query.getCouponType())
+                        .eqIfPresent(InstanceEntity::getCouponTypeSnapshot, query.getCouponTypeSnapshot())
                         // 计价节点快照
-                        .eqIfPresent(InstanceEntity::getPricingNode, query.getPricingNode())
+                        .eqIfPresent(InstanceEntity::getPricingNodeSnapshot, query.getPricingNodeSnapshot())
                         // 叠加分组ID快照
                         .eqIfPresent(InstanceEntity::getStackGroupId, query.getStackGroupId())
                         // 面额（分）：满减额或折扣封顶

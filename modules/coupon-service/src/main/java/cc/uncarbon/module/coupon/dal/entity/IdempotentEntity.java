@@ -50,8 +50,8 @@ public class IdempotentEntity extends AbstractTenantGenericEntity {
     private String requestNo;
 
     @Schema(description = "请求体SHA-256")
-    @TableField(value = "request_hash")
-    private String requestHash;
+    @TableField(value = "request_sha256")
+    private String requestSha256;
 
     @Schema(description = "处理状态 IdempotentStatusEnum")
     @TableField(value = "process_status")

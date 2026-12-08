@@ -15,9 +15,9 @@ import lombok.Getter;
 @AllArgsConstructor
 public enum IdempotentStatusEnum implements BaseEnum<Integer> {
 
+    SUCCEEDED(200, "成功"),
     PROCESSING(1, "处理中"),
-    SUCCEEDED(2, "成功"),
-    FAILED_RETRYABLE(3, "失败可重试"),
+    FAILED_RETRYABLE(2, "失败可重试"),
 
 
     ;@EnumValue

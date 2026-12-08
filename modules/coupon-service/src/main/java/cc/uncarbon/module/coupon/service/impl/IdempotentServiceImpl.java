@@ -47,7 +47,7 @@ public class IdempotentServiceImpl implements IdempotentService {
                         // 业务方请求号
                         .likeIfPresent(IdempotentEntity::getRequestNo, query.getRequestNo())
                         // 请求体SHA-256
-                        .eqIfPresent(IdempotentEntity::getRequestHash, query.getRequestHash())
+                        .eqIfPresent(IdempotentEntity::getRequestSha256, query.getRequestSha256())
                         // 处理状态 IdempotentStatusEnum
                         .eqIfPresent(IdempotentEntity::getProcessStatus, query.getProcessStatus())
                         // 首次处理的响应快照

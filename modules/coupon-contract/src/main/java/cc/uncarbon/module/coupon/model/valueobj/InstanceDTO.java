@@ -67,10 +67,10 @@ public class InstanceDTO implements Serializable {
     private InvalidReasonEnum invalidReason;
 
     @Schema(description = "优惠类型快照")
-    private CouponTypeEnum couponType;
+    private CouponTypeEnum couponTypeSnapshot;
 
     @Schema(description = "计价节点快照")
-    private PricingNodeEnum pricingNode;
+    private PricingNodeEnum pricingNodeSnapshot;
 
     @Schema(description = "叠加分组ID快照")
     private Long stackGroupId;

@@ -15,9 +15,9 @@ import lombok.Getter;
 @AllArgsConstructor
 public enum RedeemCodeStatusEnum implements BaseEnum<Integer> {
 
-    UNUSED(1, "未兑换"),
-    REDEEMED(2, "已兑换"),
-    DISABLED(3, "已停用"),
+    UNUSED(0, "未兑换"),
+    REDEEMED(1, "已兑换"),
+    DISABLED(2, "已停用"),
 
 
     ;@EnumValue

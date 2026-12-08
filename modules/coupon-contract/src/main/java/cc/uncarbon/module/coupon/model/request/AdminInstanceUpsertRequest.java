@@ -78,11 +78,11 @@ public class AdminInstanceUpsertRequest implements Serializable {
 
     @Schema(description = "优惠类型快照", requiredMode = Schema.RequiredMode.REQUIRED)
     @NotNull(message = "优惠类型快照必填")
-    private CouponTypeEnum couponType;
+    private CouponTypeEnum couponTypeSnapshot;
 
     @Schema(description = "计价节点快照", requiredMode = Schema.RequiredMode.REQUIRED)
     @NotNull(message = "计价节点快照必填")
-    private PricingNodeEnum pricingNode;
+    private PricingNodeEnum pricingNodeSnapshot;
 
     @Schema(description = "叠加分组ID快照", requiredMode = Schema.RequiredMode.REQUIRED)
     @NotNull(message = "叠加分组ID快照必填")

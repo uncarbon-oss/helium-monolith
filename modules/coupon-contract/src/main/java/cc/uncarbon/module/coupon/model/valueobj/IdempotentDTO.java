@@ -1,8 +1,6 @@
-package cc.uncarbon.module.coupon.model.query;
+package cc.uncarbon.module.coupon.model.valueobj;
 
 
-import cc.uncarbon.framework.helium.base.page.PageParam;
-import cc.uncarbon.framework.helium.base.page.PageQuery;
 import cc.uncarbon.module.coupon.enums.IdempotentStatusEnum;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.AllArgsConstructor;
@@ -14,22 +12,22 @@ import java.io.Serializable;
 import java.time.Instant;
 
 /**
- * 开放API幂等记录-后台管理-分页查询
+ * 开放API幂等记录
  */
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
 @Accessors(chain = true)
-public class AdminIdempotentListQuery implements Serializable, PageQuery {
+public class IdempotentDTO implements Serializable {
 
-    @Schema(description = "分页查询参数")
-    private PageParam pageParam;
+    @Schema(description = "主键ID")
+    private Long id;
 
-    @Schema(description = "时间区间起")
-    private Instant beginAt;
+    @Schema(description = "创建时刻")
+    private Instant createdAt;
 
-    @Schema(description = "时间区间止")
-    private Instant endAt;
+    @Schema(description = "更新时刻")
+    private Instant updatedAt;
 
     @Schema(description = "所属业务线ID")
     private Long bizLineId;
@@ -41,7 +39,7 @@ public class AdminIdempotentListQuery implements Serializable, PageQuery {
     private String requestNo;
 
     @Schema(description = "请求体SHA-256")
-    private String requestHash;
+    private String requestSha256;
 
     @Schema(description = "处理状态 IdempotentStatusEnum")
     private IdempotentStatusEnum processStatus;

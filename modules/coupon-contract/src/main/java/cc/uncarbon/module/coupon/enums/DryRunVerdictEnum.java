@@ -13,16 +13,16 @@ import lombok.Getter;
 @EnumDict(name = "dry-run结论")
 @Getter
 @AllArgsConstructor
-public enum DryRunVerdictEnum implements BaseEnum<Integer> {
+public enum DryRunVerdictEnum implements BaseEnum<String> {
 
-    PASS(1, "通过"),
-    WARN(2, "警告"),
-    FAIL(3, "失败"),
-    SKIPPED(4, "跳过"),
+    PASS("pass", "通过"),
+    FAIL("fail", "失败"),
+    WARN("warn", "警告"),
+    SKIP("skip", "跳过"),
 
 
     ;@EnumValue
-    private final Integer value;
+    private final String value;
     private final String label;
 
 }

@@ -42,7 +42,7 @@ public class AdminIdempotentUpsertRequest implements Serializable {
 
     @Schema(description = "请求体SHA-256", requiredMode = Schema.RequiredMode.REQUIRED)
     @NotNull(message = "请求体SHA-256必填")
-    private String requestHash;
+    private String requestSha256;
 
     @Schema(description = "处理状态 IdempotentStatusEnum", requiredMode = Schema.RequiredMode.REQUIRED)
     @NotNull(message = "处理状态 IdempotentStatusEnum必填")

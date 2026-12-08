@@ -14,14 +14,13 @@ import lombok.Getter;
 @AllArgsConstructor
 public enum ClaimPrecheckResultEnum implements BaseEnum<Integer> {
 
-    PASS(0, "通过"),
-    PLAN_NOT_CLAIMABLE(1, "计划不可领"),
+    PASS(200, "通过"),
+    NOT_READY(1, "未就绪"),
     SOLD_OUT(2, "已领完"),
-    EXCEED_TOTAL_LIMIT(3, "超过每人总限领"),
-    EXCEED_PERIOD_LIMIT(4, "超过周期限领"),
-    COOLDOWN(5, "冷却中"),
-    NOT_READY(9, "未就绪"),
-
+    PLAN_NOT_CLAIMABLE(3, "计划不可领"),
+    EXCEED_TOTAL_LIMIT(4, "超过每人总限领"),
+    EXCEED_PERIOD_LIMIT(5, "超过周期限领"),
+    COOLDOWN(6, "冷却中"),
 
     ;private final Integer value;
     private final String label;

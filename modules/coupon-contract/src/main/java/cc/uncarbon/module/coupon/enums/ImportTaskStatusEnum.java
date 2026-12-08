@@ -15,10 +15,10 @@ import lombok.Getter;
 @AllArgsConstructor
 public enum ImportTaskStatusEnum implements BaseEnum<Integer> {
 
+    DONE(200, "已完成"),
     PENDING(1, "待处理"),
     PROCESSING(2, "处理中"),
-    DONE(3, "已完成"),
-    FAILED(4, "失败"),
+    FAILED(3, "失败"),
 
 
     ;@EnumValue

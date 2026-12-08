@@ -18,8 +18,8 @@ public enum UsageStatusEnum implements BaseEnum<Integer> {
     LOCKED(1, "已锁定"),
     CONFIRMED(2, "已确认"),
     RELEASED(3, "已释放"),
-    PARTIALLY_REFUNDED(4, "部分退款"),
-    REFUNDED(5, "全部退款"),
+    REFUNDED_PARTIALLY(4, "部分退款"),
+    REFUNDED_ALL(5, "全部退款"),
 
 
     ;@EnumValue

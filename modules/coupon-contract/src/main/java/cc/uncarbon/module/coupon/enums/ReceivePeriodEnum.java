@@ -13,16 +13,16 @@ import lombok.Getter;
 @EnumDict(name = "周期限领周期")
 @Getter
 @AllArgsConstructor
-public enum ReceivePeriodEnum implements BaseEnum<Integer> {
+public enum ReceivePeriodEnum implements BaseEnum<String> {
 
-    NONE(1, "不限"),
-    DAY(2, "日"),
-    WEEK(3, "周"),
-    MONTH(4, "月"),
+    NONE("none", "不限"),
+    DAY("day", "日"),
+    WEEK("week", "周"),
+    MONTH("month", "月"),
 
 
     ;@EnumValue
-    private final Integer value;
+    private final String value;
     private final String label;
 
 }

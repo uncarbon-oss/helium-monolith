@@ -15,10 +15,10 @@ import lombok.Getter;
 @AllArgsConstructor
 public enum CouponInstanceStatusEnum implements BaseEnum<Integer> {
 
-    UNUSED(1, "未使用"),
+    UNUSED(0, "未使用"),
+    USED(1, "已使用"),
     LOCKED(2, "锁定中"),
-    USED(3, "已使用"),
-    INVALIDATED(4, "已作废"),
+    INVALIDATED(3, "已作废"),
 
 
     ;@EnumValue

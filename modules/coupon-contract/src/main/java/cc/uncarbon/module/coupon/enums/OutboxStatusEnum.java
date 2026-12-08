@@ -15,9 +15,9 @@ import lombok.Getter;
 @AllArgsConstructor
 public enum OutboxStatusEnum implements BaseEnum<Integer> {
 
+    SENT(200, "已投递"),
     PENDING(1, "待投递"),
-    SENT(2, "已投递"),
-    DEAD(3, "死信"),
+    DEAD(2, "死信"),
 
 
     ;@EnumValue
