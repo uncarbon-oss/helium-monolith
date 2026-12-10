@@ -20,6 +20,7 @@ public enum IssuePlanStatusEnum implements BaseEnum<Integer> {
     ACTIVE(3, "已生效"),
     PAUSED(4, "已暂停"),
     TERMINATED(5, "已终止"),
+    SWITCH_PENDING(6, "切换版本待审"),
 
 
     ;@EnumValue
